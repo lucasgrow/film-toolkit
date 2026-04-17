@@ -4,3 +4,5 @@
 //! tool that needs to parse, validate, or transform `project.json` files.
 
 #![deny(missing_docs)]
+
+pub mod schema;
