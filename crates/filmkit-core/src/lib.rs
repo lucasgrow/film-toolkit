@@ -1,0 +1,6 @@
+//! Core schema, IR, and compilation logic for filmkit.
+//!
+//! This crate is the library consumed by the `filmkit` binary and any other
+//! tool that needs to parse, validate, or transform `project.json` files.
+
+#![deny(missing_docs)]

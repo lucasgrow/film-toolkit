@@ -1,0 +1,25 @@
+[package]
+name = "filmkit"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+authors.workspace = true
+license.workspace = true
+repository.workspace = true
+description = "CapCut-level CLI video toolkit for agentic Short production"
+
+[[bin]]
+name = "filmkit"
+path = "src/main.rs"
+
+[dependencies]
+filmkit-core = { path = "../filmkit-core" }
+filmkit-ffmpeg = { path = "../filmkit-ffmpeg" }
+filmkit-ai = { path = "../filmkit-ai" }
+clap.workspace = true
+anyhow.workspace = true
+miette.workspace = true
+indicatif.workspace = true
+is-terminal.workspace = true
+tokio.workspace = true
+serde_json.workspace = true

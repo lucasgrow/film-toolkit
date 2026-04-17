@@ -1,0 +1,16 @@
+[package]
+name = "filmkit-ai"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+authors.workspace = true
+license.workspace = true
+repository.workspace = true
+description = "AI integrations (Groq Whisper) for filmkit"
+
+[dependencies]
+reqwest.workspace = true
+tokio.workspace = true
+thiserror.workspace = true
+serde.workspace = true
+serde_json.workspace = true

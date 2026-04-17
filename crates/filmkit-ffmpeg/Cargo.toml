@@ -1,0 +1,16 @@
+[package]
+name = "filmkit-ffmpeg"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+authors.workspace = true
+license.workspace = true
+repository.workspace = true
+description = "FFmpeg filter_complex compiler and subprocess executor for filmkit"
+
+[dependencies]
+filmkit-core = { path = "../filmkit-core" }
+thiserror.workspace = true
+tokio.workspace = true
+serde.workspace = true
+serde_json.workspace = true
