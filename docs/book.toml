@@ -1,0 +1,14 @@
+[book]
+title = "film-toolkit"
+authors = ["Lucas Faria"]
+language = "en"
+multilingual = false
+src = "src"
+
+[build]
+build-dir = "book"
+
+[output.html]
+site-url = "/film-toolkit/"
+git-repository-url = "https://github.com/lucasgrow/film-toolkit"
+edit-url-template = "https://github.com/lucasgrow/film-toolkit/edit/main/docs/{path}"

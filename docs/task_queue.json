@@ -1,0 +1,396 @@
+{
+  "schema_version": "1.0",
+  "prd": "docs/plans/2026-04-17-film-toolkit-prd.md",
+  "total": 26,
+  "tasks": [
+    {
+      "id": "task-01",
+      "title": "Scaffold Cargo workspace",
+      "phase": 1,
+      "depends_on": [],
+      "inputs": [],
+      "outputs": [
+        "Cargo.toml", "rust-toolchain.toml", "rustfmt.toml", ".clippy.toml", ".gitignore",
+        "crates/filmkit/Cargo.toml", "crates/filmkit/src/main.rs",
+        "crates/filmkit-core/Cargo.toml", "crates/filmkit-core/src/lib.rs",
+        "crates/filmkit-ffmpeg/Cargo.toml", "crates/filmkit-ffmpeg/src/lib.rs",
+        "crates/filmkit-ai/Cargo.toml", "crates/filmkit-ai/src/lib.rs",
+        "README.md", "LICENSE", "CHANGELOG.md"
+      ],
+      "docs_to_update": ["README.md", "CHANGELOG.md"]
+    },
+    {
+      "id": "task-02",
+      "title": "GitHub Actions CI (fmt/clippy/test/build + audit)",
+      "phase": 1,
+      "depends_on": ["task-01"],
+      "inputs": ["Cargo.toml"],
+      "outputs": [".github/workflows/ci.yml", ".github/workflows/audit.yml"],
+      "docs_to_update": ["docs/src/contributing.md"]
+    },
+    {
+      "id": "task-03",
+      "title": "cargo-dist release workflow",
+      "phase": 1,
+      "depends_on": ["task-02"],
+      "inputs": ["Cargo.toml", ".github/workflows/ci.yml"],
+      "outputs": ["Cargo.toml", ".github/workflows/release.yml"],
+      "docs_to_update": ["docs/src/contributing.md"]
+    },
+    {
+      "id": "task-04",
+      "title": "mdbook scaffold + Ralph Loop scripts + state files",
+      "phase": 1,
+      "depends_on": ["task-03"],
+      "inputs": ["Cargo.toml"],
+      "outputs": [
+        "docs/book.toml", "docs/src/SUMMARY.md", "docs/src/introduction.md",
+        "docs/src/getting-started.md", "docs/src/concepts.md", "docs/src/cli-reference.md",
+        "docs/src/schema.md", "docs/src/templates.md", "docs/src/kinetic-captions.md",
+        "docs/src/render-pipeline.md", "docs/src/errors.md", "docs/src/faq.md",
+        ".github/workflows/docs.yml",
+        "scripts/next-task.py", "scripts/verify-task.py", "scripts/complete-task.py",
+        "scripts/verify-docs.py", "scripts/setup.sh",
+        "docs/progress.json", "docs/task_queue.json", "docs/decisions.md", "docs/errors.md"
+      ],
+      "docs_to_update": [
+        "docs/src/introduction.md", "docs/src/getting-started.md", "docs/src/SUMMARY.md"
+      ]
+    },
+    {
+      "id": "task-05",
+      "title": "Schema types (Project, Canvas, Track, 5 Layer variants)",
+      "phase": 2,
+      "depends_on": ["task-04"],
+      "inputs": ["crates/filmkit-core/Cargo.toml"],
+      "outputs": [
+        "crates/filmkit-core/src/schema/mod.rs",
+        "crates/filmkit-core/src/schema/project.rs",
+        "crates/filmkit-core/src/schema/layer.rs",
+        "crates/filmkit-core/src/schema/mask.rs",
+        "crates/filmkit-core/src/schema/motion.rs",
+        "crates/filmkit-core/src/schema/transform.rs",
+        "crates/filmkit-core/src/schema/transition.rs",
+        "crates/filmkit-core/src/lib.rs"
+      ],
+      "docs_to_update": ["docs/src/schema.md"]
+    },
+    {
+      "id": "task-06",
+      "title": "Schema round-trip tests + insta snapshots",
+      "phase": 2,
+      "depends_on": ["task-05"],
+      "inputs": ["crates/filmkit-core/src/schema/mod.rs"],
+      "outputs": [
+        "crates/filmkit-core/src/schema/tests.rs",
+        "crates/filmkit-core/tests/fixtures/schema/minimal.json",
+        "crates/filmkit-core/tests/fixtures/schema/all-layers.json",
+        "crates/filmkit-core/tests/fixtures/schema/lfc-short.json",
+        "crates/filmkit-core/src/snapshots/"
+      ],
+      "docs_to_update": ["docs/src/schema.md"]
+    },
+    {
+      "id": "task-07",
+      "title": "Validation rules + typed errors (per Contract 6)",
+      "phase": 2,
+      "depends_on": ["task-06"],
+      "inputs": ["crates/filmkit-core/src/schema/mod.rs"],
+      "outputs": [
+        "crates/filmkit-core/src/errors.rs",
+        "crates/filmkit-core/src/validate/mod.rs",
+        "crates/filmkit-core/src/validate/project.rs",
+        "crates/filmkit-core/src/validate/paths.rs",
+        "crates/filmkit-core/src/validate/tests.rs",
+        "crates/filmkit-core/src/lib.rs"
+      ],
+      "docs_to_update": ["docs/src/errors.md"]
+    },
+    {
+      "id": "task-08",
+      "title": "IR (flat project) + template expansion engine",
+      "phase": 2,
+      "depends_on": ["task-07"],
+      "inputs": ["crates/filmkit-core/src/validate/mod.rs"],
+      "outputs": [
+        "crates/filmkit-core/src/ir/mod.rs",
+        "crates/filmkit-core/src/ir/flat.rs",
+        "crates/filmkit-core/src/template/mod.rs",
+        "crates/filmkit-core/src/template/expand.rs",
+        "crates/filmkit-core/src/template/tests.rs"
+      ],
+      "docs_to_update": ["docs/src/templates.md", "docs/src/render-pipeline.md"]
+    },
+    {
+      "id": "task-09",
+      "title": "IR + template snapshot tests + LFC worked example",
+      "phase": 2,
+      "depends_on": ["task-08"],
+      "inputs": ["crates/filmkit-core/src/ir/mod.rs"],
+      "outputs": [
+        "crates/filmkit-core/src/ir/tests.rs",
+        "crates/filmkit-core/tests/fixtures/templates/lfc-template.json",
+        "crates/filmkit-core/tests/fixtures/templates/lfc-slots.json",
+        "crates/filmkit-core/src/snapshots/"
+      ],
+      "docs_to_update": ["docs/src/templates.md"]
+    },
+    {
+      "id": "task-10",
+      "title": "Render Graph types (nodes, edges, ops)",
+      "phase": 3,
+      "depends_on": ["task-09"],
+      "inputs": ["crates/filmkit-ffmpeg/Cargo.toml"],
+      "outputs": [
+        "crates/filmkit-ffmpeg/src/graph/mod.rs",
+        "crates/filmkit-ffmpeg/src/graph/node.rs",
+        "crates/filmkit-ffmpeg/src/graph/edge.rs",
+        "crates/filmkit-ffmpeg/src/graph/stream.rs"
+      ],
+      "docs_to_update": ["docs/src/render-pipeline.md"]
+    },
+    {
+      "id": "task-11",
+      "title": "IR → Render Graph compiler + filter_complex emit",
+      "phase": 3,
+      "depends_on": ["task-10"],
+      "inputs": [
+        "crates/filmkit-ffmpeg/src/graph/mod.rs",
+        "crates/filmkit-core/src/ir/mod.rs"
+      ],
+      "outputs": [
+        "crates/filmkit-ffmpeg/src/compile/mod.rs",
+        "crates/filmkit-ffmpeg/src/compile/video.rs",
+        "crates/filmkit-ffmpeg/src/compile/audio.rs",
+        "crates/filmkit-ffmpeg/src/compile/mask.rs",
+        "crates/filmkit-ffmpeg/src/compile/emit.rs",
+        "crates/filmkit-ffmpeg/src/lib.rs"
+      ],
+      "docs_to_update": ["docs/src/render-pipeline.md"]
+    },
+    {
+      "id": "task-12",
+      "title": "Compiler snapshot tests (L2) + escape adversarials",
+      "phase": 3,
+      "depends_on": ["task-11"],
+      "inputs": ["crates/filmkit-ffmpeg/src/compile/mod.rs"],
+      "outputs": [
+        "crates/filmkit-ffmpeg/src/compile/tests.rs",
+        "crates/filmkit-ffmpeg/tests/fixtures/graphs/",
+        "crates/filmkit-ffmpeg/src/snapshots/"
+      ],
+      "docs_to_update": []
+    },
+    {
+      "id": "task-13",
+      "title": "FFmpeg subprocess executor + progress parsing",
+      "phase": 3,
+      "depends_on": ["task-12"],
+      "inputs": ["crates/filmkit-ffmpeg/src/compile/mod.rs"],
+      "outputs": [
+        "crates/filmkit-ffmpeg/src/exec/mod.rs",
+        "crates/filmkit-ffmpeg/src/exec/runner.rs",
+        "crates/filmkit-ffmpeg/src/exec/progress.rs",
+        "crates/filmkit-ffmpeg/src/exec/events.rs"
+      ],
+      "docs_to_update": ["docs/src/render-pipeline.md"]
+    },
+    {
+      "id": "task-14",
+      "title": "L3 integration tests with real FFmpeg fixtures",
+      "phase": 3,
+      "depends_on": ["task-13"],
+      "inputs": ["crates/filmkit-ffmpeg/src/exec/mod.rs"],
+      "outputs": [
+        "crates/filmkit-ffmpeg/tests/integration.rs",
+        "tests/fixtures/clip-1s.mp4",
+        "tests/fixtures/audio-1s.wav",
+        "tests/fixtures/audio-1s-music.wav",
+        "scripts/gen-fixtures.sh"
+      ],
+      "docs_to_update": ["docs/src/contributing.md"]
+    },
+    {
+      "id": "task-15",
+      "title": "clap subcommand scaffold",
+      "phase": 4,
+      "depends_on": ["task-14"],
+      "inputs": ["crates/filmkit/Cargo.toml"],
+      "outputs": [
+        "crates/filmkit/src/cli.rs",
+        "crates/filmkit/src/main.rs",
+        "crates/filmkit/src/output.rs"
+      ],
+      "docs_to_update": ["docs/src/cli-reference.md"]
+    },
+    {
+      "id": "task-16",
+      "title": "Implement filmkit new / render / compile",
+      "phase": 4,
+      "depends_on": ["task-15"],
+      "inputs": ["crates/filmkit/src/cli.rs"],
+      "outputs": [
+        "crates/filmkit/src/commands/mod.rs",
+        "crates/filmkit/src/commands/new.rs",
+        "crates/filmkit/src/commands/render.rs",
+        "crates/filmkit/src/commands/compile.rs",
+        "crates/filmkit/src/main.rs",
+        "crates/filmkit/tests/cli.rs"
+      ],
+      "docs_to_update": ["docs/src/cli-reference.md"]
+    },
+    {
+      "id": "task-17",
+      "title": "add-clip / add-text / add-audio / add-subtitles",
+      "phase": 4,
+      "depends_on": ["task-16"],
+      "inputs": ["crates/filmkit/src/commands/mod.rs"],
+      "outputs": [
+        "crates/filmkit/src/commands/add_clip.rs",
+        "crates/filmkit/src/commands/add_text.rs",
+        "crates/filmkit/src/commands/add_audio.rs",
+        "crates/filmkit/src/commands/add_subtitles.rs",
+        "crates/filmkit/src/commands/project_io.rs"
+      ],
+      "docs_to_update": ["docs/src/cli-reference.md"]
+    },
+    {
+      "id": "task-18",
+      "title": "TTY/JSON output auto-detect + miette error mapping",
+      "phase": 4,
+      "depends_on": ["task-17"],
+      "inputs": ["crates/filmkit/src/commands/mod.rs"],
+      "outputs": [
+        "crates/filmkit/src/output.rs",
+        "crates/filmkit/src/errors.rs",
+        "crates/filmkit/src/main.rs"
+      ],
+      "docs_to_update": ["docs/src/errors.md", "docs/src/cli-reference.md"]
+    },
+    {
+      "id": "task-19",
+      "title": "Groq Whisper client with word-level timestamps",
+      "phase": 5,
+      "depends_on": ["task-18"],
+      "inputs": ["crates/filmkit-ai/Cargo.toml"],
+      "outputs": [
+        "crates/filmkit-ai/src/groq.rs",
+        "crates/filmkit-ai/src/lib.rs",
+        "crates/filmkit-ai/src/errors.rs"
+      ],
+      "docs_to_update": ["docs/src/kinetic-captions.md"]
+    },
+    {
+      "id": "task-20",
+      "title": "filmkit transcribe CLI command",
+      "phase": 5,
+      "depends_on": ["task-19"],
+      "inputs": ["crates/filmkit-ai/src/groq.rs"],
+      "outputs": [
+        "crates/filmkit/src/commands/transcribe.rs",
+        "crates/filmkit/src/commands/mod.rs",
+        "crates/filmkit/tests/transcribe_integration.rs"
+      ],
+      "docs_to_update": ["docs/src/cli-reference.md", "docs/src/kinetic-captions.md"]
+    },
+    {
+      "id": "task-21",
+      "title": "Kinetic ASS builder + LFC/tiktok/minimal presets",
+      "phase": 5,
+      "depends_on": ["task-20"],
+      "inputs": ["crates/filmkit-core/src/lib.rs"],
+      "outputs": [
+        "crates/filmkit-core/src/kinetic/mod.rs",
+        "crates/filmkit-core/src/kinetic/preset.rs",
+        "crates/filmkit-core/src/kinetic/builder.rs",
+        "crates/filmkit-core/src/kinetic/chunker.rs",
+        "crates/filmkit-core/src/kinetic/presets/lfc.toml",
+        "crates/filmkit-core/src/kinetic/presets/tiktok.toml",
+        "crates/filmkit-core/src/kinetic/presets/minimal.toml",
+        "crates/filmkit-core/src/kinetic/tests.rs"
+      ],
+      "docs_to_update": ["docs/src/kinetic-captions.md"]
+    },
+    {
+      "id": "task-22",
+      "title": "filmkit kinetic CLI + markdown emphasis extraction",
+      "phase": 5,
+      "depends_on": ["task-21"],
+      "inputs": ["crates/filmkit-core/src/kinetic/mod.rs"],
+      "outputs": [
+        "crates/filmkit/src/commands/kinetic.rs",
+        "crates/filmkit/src/commands/markdown_extract.rs",
+        "crates/filmkit/src/commands/mod.rs"
+      ],
+      "docs_to_update": ["docs/src/cli-reference.md", "docs/src/kinetic-captions.md"]
+    },
+    {
+      "id": "task-23",
+      "title": "LFC template + render --template/--slots flags",
+      "phase": 6,
+      "depends_on": ["task-22"],
+      "inputs": [
+        "crates/filmkit-core/src/template/mod.rs",
+        "crates/filmkit/src/commands/render.rs"
+      ],
+      "outputs": [
+        "templates/lfc-short.json",
+        "crates/filmkit/src/commands/render.rs",
+        "crates/filmkit-core/src/template/resolve.rs"
+      ],
+      "docs_to_update": ["docs/src/templates.md"]
+    },
+    {
+      "id": "task-24",
+      "title": "MVP test fixture 1 (minimal short)",
+      "phase": 6,
+      "depends_on": ["task-23"],
+      "inputs": ["crates/filmkit/src/commands/render.rs"],
+      "outputs": [
+        "tests/fixtures/mvp/minimal/project.json",
+        "tests/fixtures/mvp/minimal/clip.mp4",
+        "tests/fixtures/mvp/minimal/audio.mp3",
+        "tests/fixtures/mvp/minimal/captions.ass",
+        "tests/mvp_minimal.rs",
+        "scripts/gen-fixtures.sh"
+      ],
+      "docs_to_update": []
+    },
+    {
+      "id": "task-25",
+      "title": "MVP test fixture 2 (LFC complete) + L4 SSIM golden",
+      "phase": 6,
+      "depends_on": ["task-24"],
+      "inputs": ["templates/lfc-short.json"],
+      "outputs": [
+        ".gitattributes",
+        "tests/fixtures/mvp/lfc/project.json",
+        "tests/fixtures/mvp/lfc/clips/",
+        "tests/fixtures/mvp/lfc/audio/narr.mp3",
+        "tests/fixtures/mvp/lfc/audio/trilha.mp3",
+        "tests/fixtures/mvp/lfc/captions.ass",
+        "tests/golden/lfc.mp4",
+        "tests/mvp_lfc.rs",
+        ".github/workflows/visual.yml",
+        "Cargo.toml"
+      ],
+      "docs_to_update": ["docs/src/contributing.md"]
+    },
+    {
+      "id": "task-26",
+      "title": "Regression fixtures + v0.1.0 tag",
+      "phase": 6,
+      "depends_on": ["task-25"],
+      "inputs": ["tests/fixtures/mvp/lfc/"],
+      "outputs": [
+        "tests/fixtures/mvp/regression/empty-text.json",
+        "tests/fixtures/mvp/regression/long-title.json",
+        "tests/fixtures/mvp/regression/multi-language.json",
+        "tests/mvp_regression.rs",
+        "CHANGELOG.md",
+        "Cargo.toml"
+      ],
+      "docs_to_update": ["docs/src/faq.md"]
+    }
+  ]
+}
