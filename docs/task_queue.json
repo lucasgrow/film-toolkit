@@ -85,8 +85,7 @@
         "crates/filmkit-core/src/schema/tests.rs",
         "crates/filmkit-core/tests/fixtures/schema/minimal.json",
         "crates/filmkit-core/tests/fixtures/schema/all-layers.json",
-        "crates/filmkit-core/tests/fixtures/schema/lfc-short.json",
-        "crates/filmkit-core/src/snapshots/"
+        "crates/filmkit-core/tests/fixtures/schema/lfc-short.json"
       ],
       "docs_to_update": ["docs/src/schema.md"]
     },

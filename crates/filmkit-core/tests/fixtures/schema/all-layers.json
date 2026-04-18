@@ -1,0 +1,131 @@
+{
+  "schema_version": "1.0",
+  "name": "all-layers-kitchen-sink",
+  "canvas": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30,
+    "duration": 10.0,
+    "background": "#000000"
+  },
+  "tracks": [
+    {
+      "id": "bg",
+      "type": "video",
+      "layers": [
+        { "type": "color", "id": "bg-black", "value": "#000000", "in": 0.0, "out": 10.0 }
+      ]
+    },
+    {
+      "id": "main-video",
+      "type": "video",
+      "layers": [
+        {
+          "type": "clip",
+          "id": "clip-oval",
+          "src": "clips/shot-01.mp4",
+          "in": 0.0,
+          "out": 4.0,
+          "src_in": 0.0,
+          "src_out": 4.0,
+          "transform": { "x": 0.0, "y": 600.0, "scale": 1.0, "opacity": 1.0, "rotation": 0.0 },
+          "mask": { "type": "oval", "width": 900, "height": 1100, "feather": 10.0 },
+          "motion": { "type": "ken_burns", "zoom_from": 1.0, "zoom_to": 1.15, "pan": [0.0, 0.0, 0.0, -50.0] },
+          "in_transition": { "type": "fade", "duration": 0.5 },
+          "out_transition": { "type": "crossfade", "duration": 0.3 }
+        },
+        {
+          "type": "clip",
+          "id": "clip-rect",
+          "src": "clips/shot-02.mp4",
+          "in": 4.0,
+          "out": 8.0,
+          "transform": { "x": 0.0, "y": 0.0, "scale": 1.0, "opacity": 0.9, "rotation": 0.0 },
+          "mask": { "type": "rect", "width": 900, "height": 1100, "corner_radius": 24.0, "feather": 4.0 }
+        },
+        {
+          "type": "clip",
+          "id": "clip-pngmask",
+          "src": "clips/shot-03.mp4",
+          "in": 8.0,
+          "out": 10.0,
+          "mask": { "type": "png", "src": "masks/custom.png" }
+        }
+      ]
+    },
+    {
+      "id": "overlay",
+      "type": "video",
+      "layers": [
+        {
+          "type": "text",
+          "id": "hook",
+          "value": "UM FRADE ENTROU SOZINHO\nNO ACAMPAMENTO DO SULTAO",
+          "in": 0.0,
+          "out": 10.0,
+          "style": {
+            "font": "Playfair Display Bold",
+            "size": 52,
+            "color": "#FFFFFF",
+            "stroke": { "width": 2, "color": "#000000" },
+            "align": "center",
+            "position": "top",
+            "margin_y": 120,
+            "margin_x": 0,
+            "line_height": 1.1
+          }
+        }
+      ]
+    },
+    {
+      "id": "captions",
+      "type": "video",
+      "layers": [
+        { "type": "subtitles", "id": "caps", "src": "captions.ass", "in": 0.0, "out": 10.0 }
+      ]
+    },
+    {
+      "id": "voice",
+      "type": "audio",
+      "layers": [
+        {
+          "type": "audio",
+          "id": "narration",
+          "src": "audio/narr.mp3",
+          "in": 0.0,
+          "out": 10.0,
+          "volume_db": 0.0,
+          "fade_in": 0.3,
+          "fade_out": 0.5
+        }
+      ]
+    },
+    {
+      "id": "music",
+      "type": "audio",
+      "layers": [
+        {
+          "type": "audio",
+          "id": "trilha",
+          "src": "audio/trilha.mp3",
+          "in": 0.0,
+          "out": 10.0,
+          "volume_db": -18.0,
+          "fade_in": 1.0,
+          "fade_out": 1.0,
+          "duck": { "sidechain": "voice", "threshold_db": -20.0, "ratio": 4.0 }
+        }
+      ]
+    }
+  ],
+  "assets": {
+    "fonts": ["Playfair Display Bold"],
+    "luts": []
+  },
+  "metadata": {
+    "author": "Lucas Faria",
+    "source": "all-layers kitchen sink fixture",
+    "created": "2026-04-17T22:00:00Z",
+    "description": "Exercises every schema variant for round-trip tests"
+  }
+}

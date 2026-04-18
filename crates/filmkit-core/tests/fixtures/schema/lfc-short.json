@@ -1,0 +1,93 @@
+{
+  "schema_version": "1.0",
+  "name": "francisco-sultan",
+  "canvas": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30,
+    "duration": 37.0,
+    "background": "#000000"
+  },
+  "tracks": [
+    {
+      "id": "video",
+      "type": "video",
+      "layers": [
+        {
+          "type": "clip",
+          "src": "clips/shot-01.mp4",
+          "in": 0.0,
+          "out": 4.0,
+          "transform": { "x": 0.0, "y": 600.0, "scale": 1.0, "opacity": 1.0, "rotation": 0.0 },
+          "mask": { "type": "oval", "width": 900, "height": 1100, "feather": 8.0 },
+          "motion": { "type": "ken_burns", "zoom_from": 1.0, "zoom_to": 1.12, "pan": [0.0, 0.0, 0.0, -40.0] }
+        },
+        {
+          "type": "clip",
+          "src": "clips/shot-02.mp4",
+          "in": 4.0,
+          "out": 9.0,
+          "transform": { "x": 0.0, "y": 600.0, "scale": 1.0, "opacity": 1.0, "rotation": 0.0 },
+          "mask": { "type": "oval", "width": 900, "height": 1100, "feather": 8.0 }
+        },
+        {
+          "type": "clip",
+          "src": "clips/shot-07.mp4",
+          "in": 33.0,
+          "out": 37.0,
+          "mask": { "type": "oval", "width": 900, "height": 1100, "feather": 8.0 }
+        }
+      ]
+    },
+    {
+      "id": "overlay",
+      "type": "video",
+      "layers": [
+        {
+          "type": "text",
+          "value": "UM FRADE ENTROU SOZINHO\nNO ACAMPAMENTO DO SULTAO.\nSEM ARMAS. SO UMA PROPOSTA.",
+          "in": 0.0,
+          "out": 37.0,
+          "style": {
+            "font": "Playfair Display Bold",
+            "size": 52,
+            "color": "#FFFFFF",
+            "stroke": { "width": 2, "color": "#000000" },
+            "align": "center",
+            "position": "top",
+            "margin_y": 120
+          }
+        }
+      ]
+    },
+    {
+      "id": "captions",
+      "type": "video",
+      "layers": [
+        { "type": "subtitles", "src": "captions.ass", "in": 0.0, "out": 37.0 }
+      ]
+    },
+    {
+      "id": "voice",
+      "type": "audio",
+      "layers": [
+        { "type": "audio", "id": "narration", "src": "audio/narr.mp3", "in": 0.0, "out": 37.0, "volume_db": 0.0 }
+      ]
+    },
+    {
+      "id": "music",
+      "type": "audio",
+      "layers": [
+        {
+          "type": "audio",
+          "id": "trilha",
+          "src": "audio/trilha.mp3",
+          "in": 0.0,
+          "out": 37.0,
+          "volume_db": -18.0,
+          "duck": { "sidechain": "voice", "threshold_db": -20.0, "ratio": 4.0 }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "schema_version": "1.0",
+  "name": "minimal",
+  "canvas": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30,
+    "duration": 5.0,
+    "background": "#000000"
+  },
+  "tracks": [
+    {
+      "id": "main",
+      "type": "video",
+      "layers": [
+        { "type": "color", "value": "#FFFFFF", "in": 0.0, "out": 5.0 }
+      ]
+    }
+  ]
+}

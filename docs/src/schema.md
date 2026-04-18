@@ -144,3 +144,13 @@ Output paths (`--out` flag on `filmkit render`) are resolved **relative to the c
 ## Paths outside the project root
 
 For security, paths that resolve outside the project root (after symlink canonicalization) are rejected with the `asset_outside_project` error code. User home and absolute system paths (explicitly typed by the user) are permitted.
+
+## Fixtures and round-trip tests
+
+Three fixtures cover increasing levels of complexity and are used as round-trip and snapshot tests in `filmkit-core`:
+
+- [`minimal.json`](https://github.com/lucasgrow/film-toolkit/blob/main/crates/filmkit-core/tests/fixtures/schema/minimal.json) — single color layer on a 1080×1920 canvas. Smallest valid project.
+- [`all-layers.json`](https://github.com/lucasgrow/film-toolkit/blob/main/crates/filmkit-core/tests/fixtures/schema/all-layers.json) — exercises every layer type, every `Mask` variant (oval, rect, png), every `Motion`, both `Transition` kinds, and sidechain ducking.
+- [`lfc-short.json`](https://github.com/lucasgrow/film-toolkit/blob/main/crates/filmkit-core/tests/fixtures/schema/lfc-short.json) — Learn From Christ structure (canvas preto + oval + top overlay + captions + narration + ducked trilha). Template for new Shorts.
+
+Any change to the schema types or serde configuration must keep these fixtures round-tripping. Snapshot tests live in `crates/filmkit-core/src/schema/snapshots/` and are updated with `cargo insta review`.

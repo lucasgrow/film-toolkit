@@ -10,6 +10,9 @@ mod project;
 mod transform;
 mod transition;
 
+#[cfg(test)]
+mod tests;
+
 pub use layer::{
     AudioLayer, ColorLayer, Duck, Layer, Stroke, SubtitlesLayer, TextAlign, TextLayer,
     TextPosition, TextStyle,
