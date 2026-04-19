@@ -5,4 +5,6 @@
 
 #![deny(missing_docs)]
 
+pub mod errors;
 pub mod schema;
+pub mod validate;
