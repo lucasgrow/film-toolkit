@@ -1,3 +1,56 @@
-# render-pipeline
+# Render Pipeline
 
-🚧 TBD — populated by later task.
+The render pipeline turns a validated `project.json` into a rendered MP4 via five internal stages.
+
+```
+project.json
+    ↓ parse (serde_json)
+Project (AST)
+    ↓ validate (validate_project)
+    ↓ resolve paths (validate_and_resolve_paths)
+    ↓ flatten (ir::from_project)
+FlatProject (IR)
+    ↓ compile (filmkit-ffmpeg, task-11)
+RenderGraph
+    ↓ emit (task-11)
+FFmpeg filter_complex string
+    ↓ execute (filmkit-ffmpeg, task-13)
+output.mp4
+```
+
+## Stage 1 — Parse
+
+`serde_json::from_str` turns the raw JSON into a [`Project`](./schema.md) AST. Failure here is reported with the `schema_invalid` code (serde error messages are preserved).
+
+## Stage 2 — Validate
+
+`filmkit_core::validate::validate_project` runs structural checks without filesystem access:
+
+- `schema_version` matches the runtime.
+- `canvas.duration > 0`.
+- Every track has at least one layer.
+- Every layer satisfies `out > in` and `out <= canvas.duration`.
+
+## Stage 3 — Resolve paths
+
+`validate_and_resolve_paths` canonicalizes the project root (directory containing `project.json`) and, for every layer that references a file (`clip.src`, `audio.src`, `subtitles.src`, PNG mask), resolves the path and checks it exists. Paths resolving outside the project root or user home are rejected with `asset_outside_project`.
+
+## Stage 4 — Flatten (IR)
+
+`filmkit_core::ir::from_project` produces a [`FlatProject`] — the same data as the AST but with:
+
+- Synthesized stable layer ids (for layers with no `id` field, uses `<track_id>[<idx>]`).
+- Z-indexed tracks (index 0 is bottom-most video).
+- Project root stored as an absolute `PathBuf` for downstream consumers.
+
+## Stage 5 — Compile (Phase 3, task-11)
+
+The compiler in `filmkit-ffmpeg` will translate the IR into a [`RenderGraph`] (nodes = effect ops, edges = labelled media streams), then emit it as an FFmpeg `filter_complex` string plus input arguments. Not yet implemented.
+
+## Stage 6 — Execute (Phase 3, task-13)
+
+A subprocess wrapper around `ffmpeg` feeds the filter graph, parses progress from stderr, and emits NDJSON events. Not yet implemented.
+
+## Design principle — single encode
+
+Primitives that edit a project (`filmkit add-clip`, `filmkit add-text`, …) only mutate the JSON on disk. Only `filmkit render` encodes, and it does so **exactly once** per invocation. This preserves maximum quality (no re-encode chain) and makes iteration cheap (regenerate the JSON, re-render).

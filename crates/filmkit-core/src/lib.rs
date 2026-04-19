@@ -6,5 +6,7 @@
 #![deny(missing_docs)]
 
 pub mod errors;
+pub mod ir;
 pub mod schema;
+pub mod template;
 pub mod validate;
