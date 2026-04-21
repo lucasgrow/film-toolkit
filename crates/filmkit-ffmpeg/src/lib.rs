@@ -2,4 +2,7 @@
 
 #![deny(missing_docs)]
 
+pub mod compile;
 pub mod graph;
+
+pub use compile::{compile, emit_filter_complex};

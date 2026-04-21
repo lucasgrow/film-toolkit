@@ -52,7 +52,21 @@ The compiler in `filmkit-ffmpeg` translates the IR into a [`RenderGraph`] (defin
 - `InputFile` — one `-i` argument with optional `-ss`/`-to` trim.
 - `RenderGraph` — the assembled DAG with its final `output_video` / `output_audio` stream labels.
 
-Task-11 fills the compiler that produces a graph from the IR, and task-11's emit stage walks the graph to produce an FFmpeg `filter_complex` string plus input arguments. Neither is implemented yet.
+### Compiler
+
+`filmkit_ffmpeg::compile::compile(&FlatProject) -> RenderGraph` walks the IR and emits one node per effect. Layout:
+
+- `compile::video` — per-layer video emission (`clip`, `text`, `subtitles`, `color`).
+- `compile::audio` — per-layer audio emission + final `amix`.
+- `compile::mask` — oval / rect / png mask application.
+- `compile::emit::emit_filter_complex(&RenderGraph) -> String` — serialises the graph into an FFmpeg `filter_complex` string.
+
+Open items pinned for later tasks:
+
+- Feathered masks currently render with hard edges; a `boxblur` pass lands once snapshot-tested in task-12.
+- PNG masks are accepted at the schema layer but not yet compiled.
+- Sidechain ducking (`Op::SidechainCompress`) is defined but not yet wired into `compile::audio` — waiting on task-13 executor to validate the graph end-to-end.
+- Font resolution is a placeholder: `compile::video::resolve_font` just wraps the name in a `PathBuf`. Task-16 replaces it with a fontconfig lookup.
 
 ## Stage 6 — Execute (Phase 3, task-13)
 
