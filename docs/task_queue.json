@@ -129,8 +129,7 @@
       "outputs": [
         "crates/filmkit-core/src/ir/tests.rs",
         "crates/filmkit-core/tests/fixtures/templates/lfc-template.json",
-        "crates/filmkit-core/tests/fixtures/templates/lfc-slots.json",
-        "crates/filmkit-core/src/snapshots/"
+        "crates/filmkit-core/tests/fixtures/templates/lfc-slots.json"
       ],
       "docs_to_update": ["docs/src/templates.md"]
     },

@@ -59,7 +59,14 @@ An object with exactly three keys `$for_each`, `as`, `template` expands into an 
 
 ## Worked example: Learn From Christ
 
-This template skeleton ships as `templates/lfc-short.json` once task-23 lands. Typical slots:
+The canonical template and slots live as test fixtures until task-23 moves them to `templates/lfc-short.json`:
+
+- Template: [`crates/filmkit-core/tests/fixtures/templates/lfc-template.json`](https://github.com/lucasgrow/film-toolkit/blob/main/crates/filmkit-core/tests/fixtures/templates/lfc-template.json)
+- Slots: [`crates/filmkit-core/tests/fixtures/templates/lfc-slots.json`](https://github.com/lucasgrow/film-toolkit/blob/main/crates/filmkit-core/tests/fixtures/templates/lfc-slots.json)
+
+Round-trip + validation tests in `crates/filmkit-core/src/ir/tests.rs` lock the expanded output via insta snapshots.
+
+Typical slots:
 
 ```json
 {

@@ -1,0 +1,87 @@
+{
+  "schema_version": "1.0",
+  "name": "$slot.name",
+  "canvas": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30,
+    "duration": "$slot.duration",
+    "background": "#000000"
+  },
+  "tracks": [
+    {
+      "id": "video",
+      "type": "video",
+      "layers": {
+        "$for_each": "$slot.clips",
+        "as": "c",
+        "template": {
+          "type": "clip",
+          "src": "$c.src",
+          "in": "$c.in",
+          "out": "$c.out",
+          "transform": { "x": 0, "y": 600, "scale": 1.0, "opacity": 1.0, "rotation": 0 },
+          "mask": { "type": "oval", "width": 900, "height": 1100, "feather": 8 },
+          "motion": { "type": "ken_burns", "zoom_from": 1.0, "zoom_to": 1.12, "pan": [0, 0, 0, -40] }
+        }
+      }
+    },
+    {
+      "id": "overlay",
+      "type": "video",
+      "layers": [
+        {
+          "type": "text",
+          "value": "$slot.hook_text",
+          "in": 0.0,
+          "out": "$slot.duration",
+          "style": {
+            "font": "Playfair Display Bold",
+            "size": 52,
+            "color": "#FFFFFF",
+            "stroke": { "width": 2, "color": "#000000" },
+            "align": "center",
+            "position": "top",
+            "margin_y": 120
+          }
+        }
+      ]
+    },
+    {
+      "id": "captions",
+      "type": "video",
+      "layers": [
+        { "type": "subtitles", "src": "$slot.ass_file", "in": 0.0, "out": "$slot.duration" }
+      ]
+    },
+    {
+      "id": "voice",
+      "type": "audio",
+      "layers": [
+        {
+          "type": "audio",
+          "id": "narration",
+          "src": "$slot.narration",
+          "in": 0.0,
+          "out": "$slot.duration",
+          "volume_db": 0
+        }
+      ]
+    },
+    {
+      "id": "music",
+      "type": "audio",
+      "layers": [
+        {
+          "type": "audio",
+          "id": "trilha",
+          "src": "$slot.trilha",
+          "in": 0.0,
+          "out": "$slot.duration",
+          "volume_db": -18,
+          "duck": { "sidechain": "voice", "threshold_db": -20, "ratio": 4.0 }
+        }
+      ]
+    }
+  ]
+}

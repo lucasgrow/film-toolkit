@@ -1,0 +1,302 @@
+---
+source: crates/filmkit-core/src/ir/tests.rs
+expression: expanded
+---
+{
+  "canvas": {
+    "background": "#000000",
+    "duration": 37.0,
+    "fps": 30,
+    "height": 1920,
+    "width": 1080
+  },
+  "name": "francisco-sultan",
+  "schema_version": "1.0",
+  "tracks": [
+    {
+      "id": "video",
+      "layers": [
+        {
+          "in": 0.0,
+          "mask": {
+            "feather": 8,
+            "height": 1100,
+            "type": "oval",
+            "width": 900
+          },
+          "motion": {
+            "pan": [
+              0,
+              0,
+              0,
+              -40
+            ],
+            "type": "ken_burns",
+            "zoom_from": 1.0,
+            "zoom_to": 1.12
+          },
+          "out": 4.0,
+          "src": "clips/shot-01.mp4",
+          "transform": {
+            "opacity": 1.0,
+            "rotation": 0,
+            "scale": 1.0,
+            "x": 0,
+            "y": 600
+          },
+          "type": "clip"
+        },
+        {
+          "in": 4.0,
+          "mask": {
+            "feather": 8,
+            "height": 1100,
+            "type": "oval",
+            "width": 900
+          },
+          "motion": {
+            "pan": [
+              0,
+              0,
+              0,
+              -40
+            ],
+            "type": "ken_burns",
+            "zoom_from": 1.0,
+            "zoom_to": 1.12
+          },
+          "out": 9.0,
+          "src": "clips/shot-02.mp4",
+          "transform": {
+            "opacity": 1.0,
+            "rotation": 0,
+            "scale": 1.0,
+            "x": 0,
+            "y": 600
+          },
+          "type": "clip"
+        },
+        {
+          "in": 9.0,
+          "mask": {
+            "feather": 8,
+            "height": 1100,
+            "type": "oval",
+            "width": 900
+          },
+          "motion": {
+            "pan": [
+              0,
+              0,
+              0,
+              -40
+            ],
+            "type": "ken_burns",
+            "zoom_from": 1.0,
+            "zoom_to": 1.12
+          },
+          "out": 13.0,
+          "src": "clips/shot-03a.mp4",
+          "transform": {
+            "opacity": 1.0,
+            "rotation": 0,
+            "scale": 1.0,
+            "x": 0,
+            "y": 600
+          },
+          "type": "clip"
+        },
+        {
+          "in": 16.0,
+          "mask": {
+            "feather": 8,
+            "height": 1100,
+            "type": "oval",
+            "width": 900
+          },
+          "motion": {
+            "pan": [
+              0,
+              0,
+              0,
+              -40
+            ],
+            "type": "ken_burns",
+            "zoom_from": 1.0,
+            "zoom_to": 1.12
+          },
+          "out": 19.0,
+          "src": "clips/shot-03c.mp4",
+          "transform": {
+            "opacity": 1.0,
+            "rotation": 0,
+            "scale": 1.0,
+            "x": 0,
+            "y": 600
+          },
+          "type": "clip"
+        },
+        {
+          "in": 23.0,
+          "mask": {
+            "feather": 8,
+            "height": 1100,
+            "type": "oval",
+            "width": 900
+          },
+          "motion": {
+            "pan": [
+              0,
+              0,
+              0,
+              -40
+            ],
+            "type": "ken_burns",
+            "zoom_from": 1.0,
+            "zoom_to": 1.12
+          },
+          "out": 26.0,
+          "src": "clips/shot-05.mp4",
+          "transform": {
+            "opacity": 1.0,
+            "rotation": 0,
+            "scale": 1.0,
+            "x": 0,
+            "y": 600
+          },
+          "type": "clip"
+        },
+        {
+          "in": 26.0,
+          "mask": {
+            "feather": 8,
+            "height": 1100,
+            "type": "oval",
+            "width": 900
+          },
+          "motion": {
+            "pan": [
+              0,
+              0,
+              0,
+              -40
+            ],
+            "type": "ken_burns",
+            "zoom_from": 1.0,
+            "zoom_to": 1.12
+          },
+          "out": 33.0,
+          "src": "clips/shot-06.mp4",
+          "transform": {
+            "opacity": 1.0,
+            "rotation": 0,
+            "scale": 1.0,
+            "x": 0,
+            "y": 600
+          },
+          "type": "clip"
+        },
+        {
+          "in": 33.0,
+          "mask": {
+            "feather": 8,
+            "height": 1100,
+            "type": "oval",
+            "width": 900
+          },
+          "motion": {
+            "pan": [
+              0,
+              0,
+              0,
+              -40
+            ],
+            "type": "ken_burns",
+            "zoom_from": 1.0,
+            "zoom_to": 1.12
+          },
+          "out": 37.0,
+          "src": "clips/shot-07.mp4",
+          "transform": {
+            "opacity": 1.0,
+            "rotation": 0,
+            "scale": 1.0,
+            "x": 0,
+            "y": 600
+          },
+          "type": "clip"
+        }
+      ],
+      "type": "video"
+    },
+    {
+      "id": "overlay",
+      "layers": [
+        {
+          "in": 0.0,
+          "out": 37.0,
+          "style": {
+            "align": "center",
+            "color": "#FFFFFF",
+            "font": "Playfair Display Bold",
+            "margin_y": 120,
+            "position": "top",
+            "size": 52,
+            "stroke": {
+              "color": "#000000",
+              "width": 2
+            }
+          },
+          "type": "text",
+          "value": "UM FRADE ENTROU SOZINHO\nNO ACAMPAMENTO DO SULTAO.\nSEM ARMAS. SO UMA PROPOSTA."
+        }
+      ],
+      "type": "video"
+    },
+    {
+      "id": "captions",
+      "layers": [
+        {
+          "in": 0.0,
+          "out": 37.0,
+          "src": "captions.ass",
+          "type": "subtitles"
+        }
+      ],
+      "type": "video"
+    },
+    {
+      "id": "voice",
+      "layers": [
+        {
+          "id": "narration",
+          "in": 0.0,
+          "out": 37.0,
+          "src": "audio/narr.mp3",
+          "type": "audio",
+          "volume_db": 0
+        }
+      ],
+      "type": "audio"
+    },
+    {
+      "id": "music",
+      "layers": [
+        {
+          "duck": {
+            "ratio": 4.0,
+            "sidechain": "voice",
+            "threshold_db": -20
+          },
+          "id": "trilha",
+          "in": 0.0,
+          "out": 37.0,
+          "src": "audio/trilha.mp3",
+          "type": "audio",
+          "volume_db": -18
+        }
+      ],
+      "type": "audio"
+    }
+  ]
+}

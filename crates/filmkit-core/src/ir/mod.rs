@@ -6,4 +6,7 @@
 
 mod flat;
 
+#[cfg(test)]
+mod tests;
+
 pub use flat::{FlatLayer, FlatProject, FlatTrack, from_project};
