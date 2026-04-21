@@ -45,7 +45,14 @@ output.mp4
 
 ## Stage 5 — Compile (Phase 3, task-11)
 
-The compiler in `filmkit-ffmpeg` will translate the IR into a [`RenderGraph`] (nodes = effect ops, edges = labelled media streams), then emit it as an FFmpeg `filter_complex` string plus input arguments. Not yet implemented.
+The compiler in `filmkit-ffmpeg` translates the IR into a [`RenderGraph`] (defined in task-10) — a DAG where nodes are effect operations and edges are labelled media streams. Types live at [`crates/filmkit-ffmpeg/src/graph/`](https://github.com/lucasgrow/film-toolkit/tree/main/crates/filmkit-ffmpeg/src/graph):
+
+- `Node` — one filter invocation with `inputs` and `outputs` stream labels.
+- `Op` — the filter operation itself. Current set covers video (scale, crop, pad, overlay, format, setsar, trim, setpts, zoompan, alphamerge, geq oval, drawtext, subtitles, color source, fade, xfade) and audio (atrim, asetpts, volume, afade, sidechaincompress, amix).
+- `InputFile` — one `-i` argument with optional `-ss`/`-to` trim.
+- `RenderGraph` — the assembled DAG with its final `output_video` / `output_audio` stream labels.
+
+Task-11 fills the compiler that produces a graph from the IR, and task-11's emit stage walks the graph to produce an FFmpeg `filter_complex` string plus input arguments. Neither is implemented yet.
 
 ## Stage 6 — Execute (Phase 3, task-13)
 
