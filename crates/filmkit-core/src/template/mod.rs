@@ -5,8 +5,10 @@
 //! key `$for_each` for array expansion.
 
 mod expand;
+mod resolve;
 
 #[cfg(test)]
 mod tests;
 
 pub use expand::expand_template;
+pub use resolve::resolve_template;

@@ -59,10 +59,23 @@ An object with exactly three keys `$for_each`, `as`, `template` expands into an 
 
 ## Worked example: Learn From Christ
 
-The canonical template and slots live as test fixtures until task-23 moves them to `templates/lfc-short.json`:
+The canonical template ships in the repository root:
 
-- Template: [`crates/filmkit-core/tests/fixtures/templates/lfc-template.json`](https://github.com/lucasgrow/film-toolkit/blob/main/crates/filmkit-core/tests/fixtures/templates/lfc-template.json)
-- Slots: [`crates/filmkit-core/tests/fixtures/templates/lfc-slots.json`](https://github.com/lucasgrow/film-toolkit/blob/main/crates/filmkit-core/tests/fixtures/templates/lfc-slots.json)
+- Template: [`templates/lfc-short.json`](https://github.com/lucasgrow/film-toolkit/blob/main/templates/lfc-short.json)
+- Example slots: [`crates/filmkit-core/tests/fixtures/templates/lfc-slots.json`](https://github.com/lucasgrow/film-toolkit/blob/main/crates/filmkit-core/tests/fixtures/templates/lfc-slots.json)
+
+Resolution order for `--template NAME` (first match wins):
+
+1. `FILMKIT_TEMPLATES_DIR/<name>.json`
+2. `./templates/<name>.json`
+3. `~/.config/filmkit/templates/<name>.json`
+4. Built-ins (`lfc-short` for now)
+
+Render with:
+
+```bash
+filmkit render --template lfc-short --slots slots.json --out final.mp4
+```
 
 Round-trip + validation tests in `crates/filmkit-core/src/ir/tests.rs` lock the expanded output via insta snapshots.
 
