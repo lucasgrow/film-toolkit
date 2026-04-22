@@ -39,7 +39,11 @@ fn run() -> anyhow::Result<()> {
         Command::AddText(a) => commands::run_add_text(a),
         Command::AddAudio(a) => commands::run_add_audio(a),
         Command::AddSubtitles(a) => commands::run_add_subtitles(a),
-        Command::Transcribe(_) => anyhow::bail!("filmkit transcribe: implemented in task-20"),
+        Command::Transcribe(a) => tokio::runtime::Builder::new_multi_thread()
+            .enable_all()
+            .build()
+            .context("tokio runtime")?
+            .block_on(commands::run_transcribe(a)),
         Command::Kinetic(_) => anyhow::bail!("filmkit kinetic: implemented in task-22"),
         Command::Config(_) | Command::Cache(_) => anyhow::bail!("config/cache: post-MVP"),
     }

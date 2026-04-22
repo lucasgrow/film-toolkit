@@ -11,6 +11,7 @@ pub mod compile;
 pub mod new;
 pub mod project_io;
 pub mod render;
+pub mod transcribe;
 
 pub use add_audio::run as run_add_audio;
 pub use add_clip::run as run_add_clip;
@@ -19,3 +20,4 @@ pub use add_text::run as run_add_text;
 pub use compile::run as run_compile;
 pub use new::run as run_new;
 pub use render::run as run_render;
+pub use transcribe::run as run_transcribe;
