@@ -345,6 +345,7 @@ dependencies = [
  "is-terminal",
  "miette",
  "serde_json",
+ "tempfile",
  "tokio",
 ]
 
