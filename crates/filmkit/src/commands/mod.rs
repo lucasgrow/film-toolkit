@@ -3,10 +3,19 @@
 //! Each subcommand is a thin adapter around `filmkit-core` + `filmkit-ffmpeg`.
 //! `main.rs` dispatches by matching the parsed [`Command`] variant.
 
+pub mod add_audio;
+pub mod add_clip;
+pub mod add_subtitles;
+pub mod add_text;
 pub mod compile;
 pub mod new;
+pub mod project_io;
 pub mod render;
 
+pub use add_audio::run as run_add_audio;
+pub use add_clip::run as run_add_clip;
+pub use add_subtitles::run as run_add_subtitles;
+pub use add_text::run as run_add_text;
 pub use compile::run as run_compile;
 pub use new::run as run_new;
 pub use render::run as run_render;

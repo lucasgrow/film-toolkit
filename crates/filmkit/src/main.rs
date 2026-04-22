@@ -4,6 +4,7 @@ pub mod cli;
 pub mod commands;
 pub mod output;
 
+use anyhow::Context as _;
 use clap::Parser;
 
 use crate::cli::{Cli, Command};
@@ -21,14 +22,12 @@ fn main() -> anyhow::Result<()> {
             .build()
             .context("tokio runtime")?
             .block_on(commands::run_render(a)),
-        Command::AddClip(_)
-        | Command::AddText(_)
-        | Command::AddAudio(_)
-        | Command::AddSubtitles(_) => anyhow::bail!("add-* subcommands: implemented in task-17"),
+        Command::AddClip(a) => commands::run_add_clip(a),
+        Command::AddText(a) => commands::run_add_text(a),
+        Command::AddAudio(a) => commands::run_add_audio(a),
+        Command::AddSubtitles(a) => commands::run_add_subtitles(a),
         Command::Transcribe(_) => anyhow::bail!("filmkit transcribe: implemented in task-20"),
         Command::Kinetic(_) => anyhow::bail!("filmkit kinetic: implemented in task-22"),
         Command::Config(_) | Command::Cache(_) => anyhow::bail!("config/cache: post-MVP"),
     }
 }
-
-use anyhow::Context as _;
