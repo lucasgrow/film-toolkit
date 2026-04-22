@@ -1,0 +1,5 @@
+---
+source: crates/filmkit-ffmpeg/src/compile/tests.rs
+expression: emit_filter_complex(&graph)
+---
+color=c=#000000:s=1080x1920:r=30:d=10[bg_1];[1:a]volume=-18dB[trilha_vol_2];[trilha_vol_2]afade=t=in:st=0:d=1[trilha_fi_3];[trilha_fi_3]afade=t=out:st=9:d=1[trilha_fo_4];[0:a][trilha_fo_4]amix=inputs=2:duration=longest:weights='1 1'[amix_5]

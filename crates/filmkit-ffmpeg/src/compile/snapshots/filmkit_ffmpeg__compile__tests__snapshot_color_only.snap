@@ -1,0 +1,5 @@
+---
+source: crates/filmkit-ffmpeg/src/compile/tests.rs
+expression: emit_filter_complex(&graph)
+---
+color=c=#000000:s=1080x1920:r=30:d=5[bg_1];color=c=#FFFFFF:s=1080x1920:r=30:d=5[fill_fill_2];[bg_1][fill_fill_2]overlay=x=0:y=0[fill_out_3]

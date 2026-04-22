@@ -5,9 +5,12 @@
 //! stream labels consumed by the emit stage.
 
 mod audio;
-mod emit;
+pub(crate) mod emit;
 mod mask;
 mod video;
+
+#[cfg(test)]
+mod tests;
 
 use filmkit_core::ir::FlatProject;
 use filmkit_core::schema::TrackKind;

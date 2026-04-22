@@ -68,6 +68,18 @@ Open items pinned for later tasks:
 - Sidechain ducking (`Op::SidechainCompress`) is defined but not yet wired into `compile::audio` — waiting on task-13 executor to validate the graph end-to-end.
 - Font resolution is a placeholder: `compile::video::resolve_font` just wraps the name in a `PathBuf`. Task-16 replaces it with a fontconfig lookup.
 
+### Compiler tests
+
+`crates/filmkit-ffmpeg/src/compile/tests.rs` locks the emitted `filter_complex` via insta snapshots on five representative IRs:
+
+- `color_only` — solid-color canvas baseline.
+- `clip_oval_ken_burns` — clip with oval mask and Ken Burns motion.
+- `text_only` — persistent drawtext overlay.
+- `subtitles` — external ASS burn-in.
+- `audio_with_duck` — voice + music tracks with ducking metadata.
+
+Plus adversarial string tests for `escape_drawtext` (colons, quotes, percent signs, brackets, commas, backslashes, newlines).
+
 ## Stage 6 — Execute (Phase 3, task-13)
 
 A subprocess wrapper around `ffmpeg` feeds the filter graph, parses progress from stderr, and emits NDJSON events. Not yet implemented.

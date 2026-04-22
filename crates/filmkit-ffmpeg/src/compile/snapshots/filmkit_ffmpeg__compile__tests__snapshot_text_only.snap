@@ -1,0 +1,5 @@
+---
+source: crates/filmkit-ffmpeg/src/compile/tests.rs
+expression: emit_filter_complex(&graph)
+---
+color=c=#000000:s=1080x1920:r=30:d=10[bg_1];[bg_1]drawtext=text='UM FRADE SOZINHO':fontfile='Playfair Display Bold':fontsize=52:fontcolor=#FFFFFF:x=(w-text_w)/2:y=120:enable='between(t,0,10)':bordercolor=#000000:borderw=2[hook_text_2]

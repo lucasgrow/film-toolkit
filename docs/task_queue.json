@@ -173,9 +173,7 @@
       "depends_on": ["task-11"],
       "inputs": ["crates/filmkit-ffmpeg/src/compile/mod.rs"],
       "outputs": [
-        "crates/filmkit-ffmpeg/src/compile/tests.rs",
-        "crates/filmkit-ffmpeg/tests/fixtures/graphs/",
-        "crates/filmkit-ffmpeg/src/snapshots/"
+        "crates/filmkit-ffmpeg/src/compile/tests.rs"
       ],
       "docs_to_update": []
     },
