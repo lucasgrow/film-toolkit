@@ -25,7 +25,7 @@ pub enum Error {
         found: String,
     },
     /// FFmpeg subprocess returned non-zero exit.
-    #[error("ffmpeg encode failed (exit={exit_code:?})")]
+    #[error("ffmpeg encode failed (exit={exit_code:?}): {stderr_tail}")]
     EncodeFailed {
         /// Process exit code.
         exit_code: Option<i32>,

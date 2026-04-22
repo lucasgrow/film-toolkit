@@ -347,8 +347,7 @@
         "tests/fixtures/mvp/minimal/clip.mp4",
         "tests/fixtures/mvp/minimal/audio.mp3",
         "tests/fixtures/mvp/minimal/captions.ass",
-        "tests/mvp_minimal.rs",
-        "scripts/gen-fixtures.sh"
+        "crates/filmkit/tests/mvp_minimal.rs"
       ],
       "docs_to_update": []
     },

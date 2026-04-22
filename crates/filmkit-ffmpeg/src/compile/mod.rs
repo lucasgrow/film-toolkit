@@ -65,6 +65,9 @@ impl<'a> GraphBuilder<'a> {
     }
 
     /// Register an `-i` input and return its FFmpeg video/audio stream labels.
+    ///
+    /// Relative `path`s are resolved against `ir.project_root` so the
+    /// subprocess can find the file regardless of CWD.
     pub(crate) fn add_input(
         &mut self,
         path: std::path::PathBuf,
@@ -72,9 +75,14 @@ impl<'a> GraphBuilder<'a> {
         src_out: Option<f64>,
     ) -> usize {
         let index = self.inputs.len();
+        let resolved = if path.is_absolute() {
+            path
+        } else {
+            self.ir.project_root.join(&path)
+        };
         self.inputs.push(InputFile {
             index,
-            path,
+            path: resolved,
             src_in,
             src_out,
         });

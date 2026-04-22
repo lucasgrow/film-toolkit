@@ -102,6 +102,10 @@ Output mapping distinguishes bare streams (`0:a` → `-map 0:a`) from filter-gra
 
 `crates/filmkit-ffmpeg/tests/integration.rs` constructs `FlatProject`s in Rust and drives the full compile → execute path against real ffmpeg fixtures (`tests/fixtures/{clip,audio}-1s.*`). `render_color_canvas_produces_valid_mp4` verifies the resulting MP4 via `ffprobe` (dimensions, duration). Run with `cargo test --test integration`.
 
+### Input path resolution
+
+`compile::GraphBuilder::add_input` resolves relative `src` paths against `ir.project_root` before adding them to the ffmpeg input list. This lets projects reference assets as `audio.mp3` or `clips/shot-01.mp4` — the subprocess always sees absolute paths and works regardless of CWD. Absolute `src` paths are passed through unchanged.
+
 ## Stage 6 — Execute (Phase 3, task-13)
 
 A subprocess wrapper around `ffmpeg` feeds the filter graph, parses progress from stderr, and emits NDJSON events. Not yet implemented.
