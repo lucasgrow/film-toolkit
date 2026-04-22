@@ -96,6 +96,12 @@ Security:
 
 Binary resolution respects `FILMKIT_FFMPEG`; absent, falls back to `ffmpeg` on `PATH`.
 
+Output mapping distinguishes bare streams (`0:a` → `-map 0:a`) from filter-graph labels (`fill_out_3` → `-map [fill_out_3]`). This allows a trivial audio path (no processing filters) to pass straight through to the encoder without FFmpeg complaining that the label doesn't exist.
+
+### Integration tests
+
+`crates/filmkit-ffmpeg/tests/integration.rs` constructs `FlatProject`s in Rust and drives the full compile → execute path against real ffmpeg fixtures (`tests/fixtures/{clip,audio}-1s.*`). `render_color_canvas_produces_valid_mp4` verifies the resulting MP4 via `ffprobe` (dimensions, duration). Run with `cargo test --test integration`.
+
 ## Stage 6 — Execute (Phase 3, task-13)
 
 A subprocess wrapper around `ffmpeg` feeds the filter graph, parses progress from stderr, and emits NDJSON events. Not yet implemented.

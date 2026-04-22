@@ -89,8 +89,8 @@ where
     }
 
     cmd.args(["-filter_complex", &filter_complex]);
-    cmd.args(["-map", &format!("[{}]", graph.output_video)]);
-    cmd.args(["-map", &format!("[{}]", graph.output_audio)]);
+    cmd.args(["-map", &map_label(&graph.output_video)]);
+    cmd.args(["-map", &map_label(&graph.output_audio)]);
     cmd.args([
         "-c:v", "libx264", "-crf", "18", "-preset", "medium", "-pix_fmt", "yuv420p",
     ]);
@@ -152,4 +152,16 @@ where
         output: output.to_path_buf(),
         size_bytes,
     })
+}
+
+/// `[label]` for filter outputs, `N:v`/`N:a` bare for raw streams.
+fn map_label(label: &str) -> String {
+    let looks_raw = label.split_once(':').is_some_and(|(n, kind)| {
+        n.chars().all(|c| c.is_ascii_digit()) && !n.is_empty() && (kind == "v" || kind == "a")
+    });
+    if looks_raw {
+        label.to_string()
+    } else {
+        format!("[{label}]")
+    }
 }
