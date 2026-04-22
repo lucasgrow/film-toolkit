@@ -378,9 +378,8 @@
         "tests/fixtures/mvp/regression/empty-text.json",
         "tests/fixtures/mvp/regression/long-title.json",
         "tests/fixtures/mvp/regression/multi-language.json",
-        "tests/mvp_regression.rs",
-        "CHANGELOG.md",
-        "Cargo.toml"
+        "crates/filmkit/tests/mvp_regression.rs",
+        "CHANGELOG.md"
       ],
       "docs_to_update": ["docs/src/faq.md"]
     }

@@ -1,0 +1,32 @@
+{
+  "schema_version": "1.0",
+  "name": "regression-empty-text",
+  "canvas": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30,
+    "duration": 1.0,
+    "background": "#000000"
+  },
+  "tracks": [
+    {
+      "id": "overlay",
+      "type": "video",
+      "layers": [
+        {
+          "type": "text",
+          "id": "empty",
+          "value": "",
+          "in": 0.0,
+          "out": 1.0,
+          "style": {
+            "font": "DejaVu Sans",
+            "size": 48,
+            "color": "#FFFFFF",
+            "position": "center"
+          }
+        }
+      ]
+    }
+  ]
+}

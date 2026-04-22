@@ -1,0 +1,33 @@
+{
+  "schema_version": "1.0",
+  "name": "regression-long-title",
+  "canvas": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30,
+    "duration": 1.0,
+    "background": "#000000"
+  },
+  "tracks": [
+    {
+      "id": "overlay",
+      "type": "video",
+      "layers": [
+        {
+          "type": "text",
+          "id": "long",
+          "value": "UM TITULO TAO COMPRIDO QUE OS LIMITES DO CANVAS SAO UMA SUGESTAO AMIGAVEL",
+          "in": 0.0,
+          "out": 1.0,
+          "style": {
+            "font": "DejaVu Sans",
+            "size": 72,
+            "color": "#FFFFFF",
+            "position": "top",
+            "margin_y": 100
+          }
+        }
+      ]
+    }
+  ]
+}

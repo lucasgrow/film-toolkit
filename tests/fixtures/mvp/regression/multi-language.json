@@ -1,0 +1,53 @@
+{
+  "schema_version": "1.0",
+  "name": "regression-multi-language",
+  "canvas": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30,
+    "duration": 1.0,
+    "background": "#000000"
+  },
+  "tracks": [
+    {
+      "id": "pt",
+      "type": "video",
+      "layers": [
+        {
+          "type": "text",
+          "id": "pt-title",
+          "value": "NÃO DUVIDAVA — TINHA MEDO",
+          "in": 0.0,
+          "out": 1.0,
+          "style": {
+            "font": "DejaVu Sans",
+            "size": 48,
+            "color": "#FFFFFF",
+            "position": "top",
+            "margin_y": 150
+          }
+        }
+      ]
+    },
+    {
+      "id": "en",
+      "type": "video",
+      "layers": [
+        {
+          "type": "text",
+          "id": "en-subtitle",
+          "value": "He wasn't doubting — he was afraid",
+          "in": 0.0,
+          "out": 1.0,
+          "style": {
+            "font": "DejaVu Sans",
+            "size": 36,
+            "color": "#FFD700",
+            "position": "bottom",
+            "margin_y": 300
+          }
+        }
+      ]
+    }
+  ]
+}
