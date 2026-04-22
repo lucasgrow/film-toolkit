@@ -80,6 +80,22 @@ Open items pinned for later tasks:
 
 Plus adversarial string tests for `escape_drawtext` (colons, quotes, percent signs, brackets, commas, backslashes, newlines).
 
+## Stage 6 — Execute
+
+`filmkit_ffmpeg::exec::run_render` builds the final `ffmpeg` command from a [`RenderGraph`], spawns it via tokio, and streams structured events:
+
+- `exec::events::Event` — `Start` / `Compile` / `Ffmpeg` / `Done` tagged union, serialisable to NDJSON.
+- `exec::progress::parse_line` — turns ffmpeg stderr lines (`frame= 210 fps= 25 time=00:00:07.00 …`) into structured progress ticks (fps + time in seconds).
+- `exec::runner::run_render` — orchestrates the whole thing. Invokes ffmpeg with `-y -nostdin -hide_banner`, passes the emitted `filter_complex`, maps `output_video` / `output_audio`, and encodes to H.264 + AAC.
+
+Security:
+
+- `GROQ_API_KEY` is stripped from the child's environment before spawn — ffmpeg never sees it.
+- Non-UTF-8 input paths are rejected at the boundary.
+- A non-zero exit returns `Error::EncodeFailed` with the last ~4 KB of stderr preserved for debugging.
+
+Binary resolution respects `FILMKIT_FFMPEG`; absent, falls back to `ffmpeg` on `PATH`.
+
 ## Stage 6 — Execute (Phase 3, task-13)
 
 A subprocess wrapper around `ffmpeg` feeds the filter graph, parses progress from stderr, and emits NDJSON events. Not yet implemented.
