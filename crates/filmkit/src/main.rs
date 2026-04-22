@@ -44,7 +44,11 @@ fn run() -> anyhow::Result<()> {
             .build()
             .context("tokio runtime")?
             .block_on(commands::run_transcribe(a)),
-        Command::Kinetic(_) => anyhow::bail!("filmkit kinetic: implemented in task-22"),
+        Command::Kinetic(a) => tokio::runtime::Builder::new_multi_thread()
+            .enable_all()
+            .build()
+            .context("tokio runtime")?
+            .block_on(commands::run_kinetic(a)),
         Command::Config(_) | Command::Cache(_) => anyhow::bail!("config/cache: post-MVP"),
     }
 }
