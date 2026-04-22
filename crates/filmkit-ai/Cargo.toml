@@ -9,6 +9,7 @@ repository.workspace = true
 description = "AI integrations (Groq Whisper) for filmkit"
 
 [dependencies]
+filmkit-core = { path = "../filmkit-core" }
 reqwest.workspace = true
 tokio.workspace = true
 thiserror.workspace = true

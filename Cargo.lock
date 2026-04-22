@@ -353,6 +353,7 @@ dependencies = [
 name = "filmkit-ai"
 version = "0.1.0"
 dependencies = [
+ "filmkit-core",
  "reqwest",
  "serde",
  "serde_json",

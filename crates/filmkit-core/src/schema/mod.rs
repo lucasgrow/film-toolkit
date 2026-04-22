@@ -9,6 +9,7 @@ mod motion;
 mod project;
 mod transform;
 mod transition;
+mod words;
 
 #[cfg(test)]
 mod tests;
@@ -22,3 +23,4 @@ pub use motion::Motion;
 pub use project::{Assets, Canvas, ClipLayer, Metadata, Project, Track, TrackKind};
 pub use transform::Transform;
 pub use transition::Transition;
+pub use words::{Segment, Word, WordsFile};

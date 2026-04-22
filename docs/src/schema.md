@@ -145,6 +145,12 @@ Output paths (`--out` flag on `filmkit render`) are resolved **relative to the c
 
 For security, paths that resolve outside the project root (after symlink canonicalization) are rejected with the `asset_outside_project` error code. User home and absolute system paths (explicitly typed by the user) are permitted.
 
+## Related schemas
+
+### `words.json`
+
+`filmkit transcribe` emits a `WordsFile` (PRD Contract 2) with the same `schema_version` discipline as `project.json`. Consumed by `filmkit kinetic` to build ASS captions. Full details live in [Kinetic Captions](kinetic-captions.md); the Rust type lives at `crates/filmkit-core/src/schema/words.rs`.
+
 ## Fixtures and round-trip tests
 
 Three fixtures cover increasing levels of complexity and are used as round-trip and snapshot tests in `filmkit-core`:
