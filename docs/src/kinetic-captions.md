@@ -36,6 +36,41 @@ Supported models (passed via `--model`):
 
 `word_range` is half-open — `[start, end_exclusive)` — matching slice semantics.
 
-## Next
+## ASS builder
 
-Task-21 adds the ASS builder and the `lfc` / `tiktok` / `minimal` presets; task-22 wires `filmkit kinetic` as the CLI entry point.
+`filmkit_core::kinetic::build_ass(words, highlights, preset, width, height)` emits a minimal valid ASS file.
+
+Per-word events: one `Dialogue` per word, timed `[word.start, word.end]`, with the current word optionally scaled up (e.g. `{\fscx120\fscy120}` for the tiktok preset) and recoloured when it matches a highlight or carries the preset's current-word colour.
+
+Per-chunk layout: the chunker groups words using the preset's `layout.*` rules — `max_words_per_line`, `max_chars_per_line`, `max_chunk_duration_s`, sentence boundaries (if `break_on_sentence`). Chunks shorter than `min_chunk_duration_s` are merged with the next chunk to avoid flicker.
+
+## Presets
+
+Three built-ins ship today (`crates/filmkit-core/src/kinetic/presets/*.toml`):
+
+| Preset   | Vibe                                                    | Current-word scale |
+|----------|---------------------------------------------------------|--------------------|
+| `lfc`    | Learn From Christ — serif, bottom-third, yellow keyword | 1.0                |
+| `tiktok` | Bold sans-serif ALL-CAPS, centered, oversized active    | 1.2                |
+| `minimal`| White text with yellow current word, bottom placement   | 1.0                |
+
+Pick one with `--style NAME` on `filmkit kinetic`, or pass `--style-file custom.toml` for a bespoke preset.
+
+## `highlights.json` schema
+
+```json
+{
+  "schema_version": "1.0",
+  "highlights": {
+    "yellow": ["fogueira", "sozinho", "medo"],
+    "red": ["falsa"]
+  },
+  "phrases": { "yellow": ["não sobreviveria"] }
+}
+```
+
+Matching is case-insensitive and strips punctuation. A word listed under `highlights.<color>` paints it in the preset's `colors.<color>` value (ASS `&HBBGGRR&` form emitted automatically).
+
+## CLI (task-22)
+
+`filmkit kinetic words.json highlights.json --style lfc --out captions.ass` builds the file. Markdown emphasis in a script (`**fogueira**`) can substitute for `highlights.json` via `--from-markdown script.md` — that pathway is wired in task-22.

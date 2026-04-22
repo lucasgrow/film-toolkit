@@ -1,0 +1,34 @@
+[meta]
+name = "minimal"
+description = "Simple karaoke: white text, yellow current word, bottom-third"
+
+[layout]
+max_words_per_line = 5
+max_chars_per_line = 36
+min_chunk_duration_s = 1.2
+max_chunk_duration_s = 4.0
+break_on_sentence = true
+
+[position]
+anchor = "bottom"
+margin_v_pct = 15
+align = "center"
+
+[typography]
+font = "DejaVu Sans"
+size = 40
+line_height = 1.2
+
+[default_style]
+color = "#FFFFFF"
+stroke_width = 2
+stroke_color = "#000000"
+shadow_strength = 0.75
+
+[current_word]
+scale = 1.0
+color = "#FFD700"
+
+[colors]
+yellow = "#FFD700"
+red = "#FF4444"

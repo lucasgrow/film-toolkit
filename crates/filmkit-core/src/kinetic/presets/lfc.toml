@@ -1,0 +1,36 @@
+[meta]
+name = "lfc"
+description = "Learn From Christ style: serif, karaoke chunks, yellow keyword highlight"
+
+[layout]
+max_words_per_line = 4
+max_chars_per_line = 30
+min_chunk_duration_s = 1.5
+max_chunk_duration_s = 4.0
+break_on_sentence = true
+
+[position]
+anchor = "bottom"
+margin_v_pct = 30
+align = "center"
+
+[typography]
+font = "Playfair Display Bold"
+size = 42
+line_height = 1.2
+
+[default_style]
+color = "#FFFFFF"
+stroke_width = 3
+stroke_color = "#000000"
+shadow_strength = 1.0
+
+[current_word]
+scale = 1.0
+color = "#FFFFFF"
+
+[colors]
+yellow = "#FFD700"
+red = "#FF4444"
+cyan = "#00FFFF"
+green = "#00FF00"
