@@ -2,6 +2,7 @@
 
 pub mod cli;
 pub mod commands;
+pub mod errors;
 pub mod output;
 
 use anyhow::Context as _;
@@ -10,7 +11,19 @@ use clap::Parser;
 use crate::cli::{Cli, Command};
 use crate::output::OutputMode;
 
-fn main() -> anyhow::Result<()> {
+fn main() {
+    let exit_code = match run() {
+        Ok(()) => 0,
+        Err(err) => {
+            let code = errors::exit_code_for(&err);
+            eprintln!("error: {err:#}");
+            code
+        }
+    };
+    std::process::exit(exit_code);
+}
+
+fn run() -> anyhow::Result<()> {
     let args = Cli::parse();
     let _mode = OutputMode::detect(args.json, args.quiet);
 

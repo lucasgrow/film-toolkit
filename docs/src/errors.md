@@ -63,4 +63,18 @@ You are running an older `filmkit` against a newer `project.json`. Upgrade `film
 
 ### `ffmpeg_not_found` / `ffmpeg_version_too_old`
 
-Install FFmpeg ≥ 6.0 (`brew install ffmpeg` / `apt install ffmpeg`), or set `FILMKIT_FFMPEG` to the binary path. These codes appear once the render pipeline lands (Phase 3).
+Install FFmpeg ≥ 6.0 (`brew install ffmpeg` / `apt install ffmpeg`), or set `FILMKIT_FFMPEG` to the binary path.
+
+## Exit code mapping (task-18)
+
+`filmkit` classifies every failure by walking the error chain and matching on the underlying `filmkit_core::errors::Error::code()`. Generic `anyhow` errors without a typed filmkit error in the chain exit `1`.
+
+Tested paths:
+
+- `compile` on a nonexistent path → `io_error`-wrapped-in-anyhow → exit `1` (MVP limitation).
+- `compile` on a project with unsupported `schema_version` → `SchemaVersionUnsupported` → exit `2`.
+- `compile` on a project with `out < in` → `DurationInvalid` → exit `2`.
+- `render` with `ffmpeg` missing → `FfmpegNotFound` (from `filmkit-ffmpeg::exec`) → exit `4`.
+- `transcribe` with `GROQ_API_KEY` unset → `GroqAuthFailed` → exit `5`.
+
+Tightening the first case so raw filesystem errors surface a `code=io_error` + exit `3` is tracked for a future task.

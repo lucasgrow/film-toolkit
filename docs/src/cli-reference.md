@@ -131,3 +131,21 @@ filmkit cache path
 ## Exit codes
 
 See [Errors](errors.md) for the stable exit code table used by scripts and agents to decide retry/abort.
+
+## Output modes
+
+`filmkit` picks an output backend automatically:
+
+- **TTY** — stdout is a terminal, `--json` is off: `indicatif` progress bar with live fps / percent.
+- **JSON (NDJSON)** — `--json` forced OR stdout is piped/redirected: one JSON event per line on stdout (schema Contract 5).
+- **Quiet** — `--quiet` suppresses all progress.
+
+Event fields mirror Contract 5 of the PRD:
+
+```text
+{"event":"start","v":1,"op":"render"}
+{"event":"ffmpeg","v":1,"stage":"encode","pct":42,"fps":120}
+{"event":"done","v":1,"output":"final.mp4","duration_s":14.3,"size_bytes":12345678}
+```
+
+Agents should pipe stdout and parse line-by-line.
