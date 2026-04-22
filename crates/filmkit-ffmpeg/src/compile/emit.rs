@@ -65,18 +65,20 @@ fn emit_filter(op: &Op) -> String {
         } => format!("zoompan=z={z_expr}:x={x_expr}:y={y_expr}:d={d}:fps={fps}:s={w}x{h}"),
         Op::AlphaMerge => "alphamerge".to_string(),
         Op::GeqOval {
-            width,
-            height,
+            plane_w,
+            plane_h,
+            oval_w,
+            oval_h,
             feather: _,
         } => {
-            // `geq` expression paints a binary oval of the given dimensions.
-            // Feather is emitted as a follow-up `boxblur` once task-11 proves
-            // out rendering; MVP uses hard edges.
-            let hw = width / 2;
-            let hh = height / 2;
+            // Centre of the plane; oval half-extents come from the mask dims.
+            let cx = plane_w / 2;
+            let cy = plane_h / 2;
+            let hw = oval_w / 2;
+            let hh = oval_h / 2;
             format!(
-                "color=black:s={width}x{height},\
-                 geq='lum=if(lte(pow((X-{hw})/{hw}\\,2)+pow((Y-{hh})/{hh}\\,2)\\,1)\\,255\\,0)'"
+                "color=black:s={plane_w}x{plane_h},\
+                 geq=lum='if(lte(pow((X-{cx})/{hw}\\,2)+pow((Y-{cy})/{hh}\\,2)\\,1)\\,255\\,0)'"
             )
         }
         Op::DrawText {
@@ -105,14 +107,16 @@ fn emit_filter(op: &Op) -> String {
             fontsdir,
             force_style,
         } => {
+            // FFmpeg's filter_complex does not honour shell-style single quotes;
+            // we escape special characters in-place instead.
             let path = escape_subtitles_path(&path.display().to_string());
-            let mut s = format!("subtitles='{path}'");
+            let mut s = format!("subtitles={path}");
             if let Some(dir) = fontsdir {
                 let d = escape_subtitles_path(&dir.display().to_string());
-                let _ = write!(s, ":fontsdir='{d}'");
+                let _ = write!(s, ":fontsdir={d}");
             }
             if !force_style.is_empty() {
-                let _ = write!(s, ":force_style='{force_style}'");
+                let _ = write!(s, ":force_style={force_style}");
             }
             s
         }

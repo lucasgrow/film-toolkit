@@ -101,12 +101,16 @@ pub enum Op {
     },
     /// `alphamerge` — merge an RGB stream with an alpha mask.
     AlphaMerge,
-    /// `geq` expression that paints an oval alpha mask.
+    /// `geq` expression that paints an oval alpha mask at canvas size.
     GeqOval {
-        /// Mask width.
-        width: u32,
-        /// Mask height.
-        height: u32,
+        /// Alpha plane width (usually the canvas width).
+        plane_w: u32,
+        /// Alpha plane height (usually the canvas height).
+        plane_h: u32,
+        /// Oval width in pixels.
+        oval_w: u32,
+        /// Oval height in pixels.
+        oval_h: u32,
         /// Edge feather radius (pixels).
         feather: f64,
     },

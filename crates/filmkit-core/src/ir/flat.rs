@@ -94,5 +94,7 @@ fn layer_id(layer: &Layer, idx: usize, track_id: &str) -> String {
         Layer::Audio(l) => l.id.clone(),
         Layer::Color(l) => l.id.clone(),
     };
-    explicit.unwrap_or_else(|| format!("{track_id}[{idx}]"))
+    // Underscore separator avoids the `[` / `]` characters that FFmpeg uses
+    // for stream labels in filter_complex.
+    explicit.unwrap_or_else(|| format!("{track_id}_{idx}"))
 }

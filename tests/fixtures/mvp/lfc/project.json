@@ -1,0 +1,57 @@
+{
+  "schema_version": "1.0",
+  "name": "lfc-synthetic",
+  "canvas": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30,
+    "duration": 1.0,
+    "background": "#000000"
+  },
+  "tracks": [
+    {
+      "id": "video",
+      "type": "video",
+      "layers": [
+        {
+          "type": "clip",
+          "id": "shot-01",
+          "src": "clips/shot-01.mp4",
+          "in": 0.0,
+          "out": 1.0,
+          "transform": { "x": 0, "y": 300, "scale": 1.0, "opacity": 1.0, "rotation": 0 },
+          "mask": { "type": "oval", "width": 900, "height": 1100, "feather": 8 }
+        }
+      ]
+    },
+    {
+      "id": "voice",
+      "type": "audio",
+      "layers": [
+        {
+          "type": "audio",
+          "id": "narration",
+          "src": "audio/narr.mp3",
+          "in": 0.0,
+          "out": 1.0,
+          "volume_db": 0
+        }
+      ]
+    },
+    {
+      "id": "music",
+      "type": "audio",
+      "layers": [
+        {
+          "type": "audio",
+          "id": "trilha",
+          "src": "audio/trilha.mp3",
+          "in": 0.0,
+          "out": 1.0,
+          "volume_db": -18,
+          "duck": { "sidechain": "voice", "threshold_db": -20, "ratio": 4.0 }
+        }
+      ]
+    }
+  ]
+}

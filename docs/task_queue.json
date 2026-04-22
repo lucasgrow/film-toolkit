@@ -358,16 +358,13 @@
       "depends_on": ["task-24"],
       "inputs": ["templates/lfc-short.json"],
       "outputs": [
-        ".gitattributes",
         "tests/fixtures/mvp/lfc/project.json",
-        "tests/fixtures/mvp/lfc/clips/",
         "tests/fixtures/mvp/lfc/audio/narr.mp3",
         "tests/fixtures/mvp/lfc/audio/trilha.mp3",
         "tests/fixtures/mvp/lfc/captions.ass",
-        "tests/golden/lfc.mp4",
-        "tests/mvp_lfc.rs",
+        "crates/filmkit/tests/mvp_lfc.rs",
         ".github/workflows/visual.yml",
-        "Cargo.toml"
+        "crates/filmkit-ffmpeg/Cargo.toml"
       ],
       "docs_to_update": ["docs/src/contributing.md"]
     },

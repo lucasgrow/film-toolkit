@@ -42,20 +42,26 @@ fn emit_oval(
     feather: f64,
     id: &str,
 ) -> StreamLabel {
-    // Generate an oval alpha stream the same size as the mask.
+    // FFmpeg's `alphamerge` requires both inputs to have identical resolutions.
+    // We generate the alpha plane at canvas size with the oval centered in the
+    // frame.
+    let canvas_w = builder.ir.canvas.width;
+    let canvas_h = builder.ir.canvas.height;
+
     let alpha_label = builder.next_label(&format!("{id}_alpha"));
     builder.push_node(
         format!("{id}_oval_alpha"),
         Op::GeqOval {
-            width,
-            height,
+            plane_w: canvas_w,
+            plane_h: canvas_h,
+            oval_w: width,
+            oval_h: height,
             feather,
         },
         vec![],
         vec![alpha_label.clone()],
     );
 
-    // Merge alpha with the input video stream.
     let merged = builder.next_label(&format!("{id}_masked"));
     builder.push_node(
         format!("{id}_alphamerge"),

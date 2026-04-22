@@ -104,7 +104,15 @@ Output mapping distinguishes bare streams (`0:a` → `-map 0:a`) from filter-gra
 
 ### Input path resolution
 
-`compile::GraphBuilder::add_input` resolves relative `src` paths against `ir.project_root` before adding them to the ffmpeg input list. This lets projects reference assets as `audio.mp3` or `clips/shot-01.mp4` — the subprocess always sees absolute paths and works regardless of CWD. Absolute `src` paths are passed through unchanged.
+`compile::GraphBuilder::add_input` resolves relative `src` paths against `ir.project_root` before adding them to the ffmpeg input list. This lets projects reference assets as `audio.mp3` or `clips/shot-01.mp4` — the subprocess always sees absolute paths and works regardless of CWD. Absolute `src` paths are passed through unchanged. The same rule applies to the subtitles filter's `src` (resolved inside `compile::video::emit_subtitles_layer`).
+
+### Oval mask alpha plane
+
+`compile::mask::emit_oval` generates a canvas-sized alpha plane so `alphamerge` can consume it alongside the source clip (FFmpeg requires matching resolutions). The oval itself is positioned with half-extents `(oval_w/2, oval_h/2)` centred on the canvas. Feather is carried in the IR but still emits hard edges on the MVP path.
+
+### MVP acceptance path
+
+`task-24` provides a synthetic minimal project exercising the full pipeline (color canvas + audio) on any FFmpeg. `task-25` adds the LFC-structure fixture (oval-masked clip + ducked audio + subtitles) as a feature-gated test (`--features visual`) because the subtitles filter requires libass — Homebrew's default ffmpeg build lacks it, but Ubuntu CI runners have it. `.github/workflows/visual.yml` runs the L4 suite nightly on ubuntu-latest.
 
 ## Stage 6 — Execute (Phase 3, task-13)
 

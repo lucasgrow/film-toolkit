@@ -49,6 +49,16 @@ This produces:
 
 Fixtures are committed to the repo (they are small, ~40 KB each) so tests run offline without regenerating them.
 
+### L4 visual regression
+
+The `mvp_lfc` test exercises the full Learn From Christ structure (oval mask + subtitles + audio duck) end-to-end. It is feature-gated on `visual` because the host FFmpeg must be built with libass to burn ASS subtitles. Homebrew's default formula is not; Linux packages typically are.
+
+```bash
+cargo test --features visual --test mvp_lfc
+```
+
+`.github/workflows/visual.yml` runs the suite nightly on Ubuntu (which ships ffmpeg+libass by default) plus on demand via `workflow_dispatch`.
+
 
 ## Dependencies
 

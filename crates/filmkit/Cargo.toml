@@ -24,5 +24,9 @@ is-terminal.workspace = true
 tokio.workspace = true
 serde_json.workspace = true
 
+[features]
+# L4 visual regression tests — require FFmpeg built with libass.
+visual = []
+
 [dev-dependencies]
 tempfile.workspace = true

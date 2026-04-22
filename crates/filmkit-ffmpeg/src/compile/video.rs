@@ -141,10 +141,15 @@ impl GraphBuilder<'_> {
         base: StreamLabel,
     ) -> StreamLabel {
         let out = self.next_label(&format!("{id}_subs"));
+        let resolved = if subs.src.is_absolute() {
+            subs.src.clone()
+        } else {
+            self.ir.project_root.join(&subs.src)
+        };
         self.push_node(
             format!("{id}_subtitles"),
             Op::Subtitles {
-                path: subs.src.clone(),
+                path: resolved,
                 fontsdir: None,
                 force_style: String::new(),
             },

@@ -2,4 +2,4 @@
 source: crates/filmkit-ffmpeg/src/compile/tests.rs
 expression: emit_filter_complex(&graph)
 ---
-color=c=#000000:s=1080x1920:r=30:d=4[bg_1];color=black:s=900x1100,geq='lum=if(lte(pow((X-450)/450\,2)+pow((Y-550)/550\,2)\,1)\,255\,0)'[shot-01_alpha_2];[0:v][shot-01_alpha_2]alphamerge[shot-01_masked_3];[shot-01_masked_3]zoompan=z='1+(1.12-1)*on/120':x='0+(0-0)*on/120':y='0+(-40-0)*on/120':d=120:fps=30:s=1080x1920[shot-01_zp_4];[bg_1][shot-01_zp_4]overlay=x=0:y=600[shot-01_out_5]
+color=c=#000000:s=1080x1920:r=30:d=4[bg_1];color=black:s=1080x1920,geq=lum='if(lte(pow((X-540)/450\,2)+pow((Y-960)/550\,2)\,1)\,255\,0)'[shot-01_alpha_2];[0:v][shot-01_alpha_2]alphamerge[shot-01_masked_3];[shot-01_masked_3]zoompan=z='1+(1.12-1)*on/120':x='0+(0-0)*on/120':y='0+(-40-0)*on/120':d=120:fps=30:s=1080x1920[shot-01_zp_4];[bg_1][shot-01_zp_4]overlay=x=0:y=600[shot-01_out_5]
