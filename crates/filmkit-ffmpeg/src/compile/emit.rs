@@ -36,6 +36,15 @@ fn emit_node(node: &Node) -> String {
 fn emit_filter(op: &Op) -> String {
     match op {
         Op::Scale { width, height } => format!("scale={width}:{height}"),
+        Op::ScaleFit {
+            width,
+            height,
+            pad_color,
+        } => format!(
+            "scale={width}:{height}:force_original_aspect_ratio=decrease,\
+             pad={width}:{height}:(ow-iw)/2:(oh-ih)/2:color={pad_color},\
+             setsar=1"
+        ),
         Op::Crop {
             x,
             y,
@@ -180,19 +189,44 @@ fn fade_type_str(ft: &crate::graph::FadeType) -> &'static str {
 /// Escape a string for FFmpeg `drawtext` text= parameter.
 ///
 /// Escapes `\`, `'`, `:`, `%`, `,`, `[`, `]` per FFmpeg filter quoting rules.
+/// JSON-level `\n` escape sequences and real newlines both become real
+/// newlines in the output — that's how drawtext renders multi-line text
+/// correctly.
 #[must_use]
 pub fn escape_drawtext(s: &str) -> String {
     let mut out = String::with_capacity(s.len());
-    for ch in s.chars() {
+    let mut chars = s.chars().peekable();
+    while let Some(ch) = chars.next() {
         match ch {
-            '\\' => out.push_str("\\\\"),
+            '\\' => {
+                // Collapse `\n` / `\r` / `\t` / `\\` into their real characters
+                // so drawtext renders multi-line overlays correctly.
+                match chars.peek() {
+                    Some('n') => {
+                        chars.next();
+                        out.push('\n');
+                    }
+                    Some('r') => {
+                        chars.next();
+                        out.push('\r');
+                    }
+                    Some('t') => {
+                        chars.next();
+                        out.push('\t');
+                    }
+                    Some('\\') => {
+                        chars.next();
+                        out.push_str("\\\\");
+                    }
+                    _ => out.push_str("\\\\"),
+                }
+            }
             '\'' => out.push_str("\\'"),
             ':' => out.push_str("\\:"),
             '%' => out.push_str("\\%"),
             ',' => out.push_str("\\,"),
             '[' => out.push_str("\\["),
             ']' => out.push_str("\\]"),
-            '\n' => out.push_str("\\n"),
             c => out.push(c),
         }
     }

@@ -253,7 +253,13 @@ fn drawtext_escapes_quotes_percent_comma_brackets() {
 }
 
 #[test]
-fn drawtext_converts_newlines() {
+fn drawtext_preserves_newlines() {
     let escaped = escape_drawtext("line1\nline2");
-    assert_eq!(escaped, "line1\\nline2");
+    assert_eq!(escaped, "line1\nline2");
+}
+
+#[test]
+fn drawtext_collapses_escape_sequences_to_real_chars() {
+    let escaped = escape_drawtext(r"line1\nline2\tend");
+    assert_eq!(escaped, "line1\nline2\tend");
 }

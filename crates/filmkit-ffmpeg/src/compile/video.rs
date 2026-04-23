@@ -36,12 +36,30 @@ impl GraphBuilder<'_> {
     fn emit_clip_layer(&mut self, id: &str, clip: &ClipLayer, base: StreamLabel) -> StreamLabel {
         let input_idx = self.add_input(clip.src.clone(), clip.src_in, clip.src_out);
         let raw = format!("{}:v", input_idx);
+        let canvas_w = self.ir.canvas.width;
+        let canvas_h = self.ir.canvas.height;
+
+        // Scale-and-pad to the canvas size while preserving the source clip's
+        // aspect ratio. Stretching 716×1284 into 1080×1920 looked terrible,
+        // so we do `fit-contain` here: scale up to fill at least one axis,
+        // then pad the other with the canvas background color.
+        let scaled = self.next_label(&format!("{id}_scaled"));
+        self.push_node(
+            format!("{id}_scale_fit"),
+            Op::ScaleFit {
+                width: canvas_w,
+                height: canvas_h,
+                pad_color: self.ir.canvas.background.clone(),
+            },
+            vec![raw],
+            vec![scaled.clone()],
+        );
 
         // Optional mask application.
         let masked = if let Some(mask) = &clip.mask {
-            apply_mask(self, raw, mask, id)
+            apply_mask(self, scaled, mask, id)
         } else {
-            raw
+            scaled
         };
 
         // Optional Ken Burns motion.
@@ -105,8 +123,9 @@ impl GraphBuilder<'_> {
     }
 
     fn emit_text_layer(&mut self, id: &str, text: &TextLayer, base: StreamLabel) -> StreamLabel {
-        let out = self.next_label(&format!("{id}_text"));
-        let (x_expr, y_expr) = text_xy(&text.style);
+        // FFmpeg 8.x renders a glyph for embedded LF characters, so we emit one
+        // `drawtext` per line with an incrementing y offset. The alternative
+        // (`textfile=`) requires filesystem I/O the compiler tries to avoid.
         let enable = format!("between(t,{},{})", text.in_time, text.out);
         let (stroke_w, stroke_color) = text
             .style
@@ -114,24 +133,49 @@ impl GraphBuilder<'_> {
             .as_ref()
             .map(|s| (s.width, s.color.clone()))
             .unwrap_or((0, "#00000000".to_string()));
+        let line_height = text.style.line_height.unwrap_or(1.2);
+        let line_step = (f64::from(text.style.size) * line_height).round() as i32;
 
-        self.push_node(
-            format!("{id}_drawtext"),
-            Op::DrawText {
-                text: text.value.clone(),
-                fontfile: resolve_font(&text.style.font),
-                fontsize: text.style.size,
-                fontcolor: text.style.color.clone(),
-                x: x_expr,
-                y: y_expr,
-                enable,
-                stroke_w,
-                stroke_color,
-            },
-            vec![base],
-            vec![out.clone()],
-        );
-        out
+        let lines: Vec<&str> = text.value.split('\n').collect();
+        let mut current = base;
+        for (line_idx, line) in lines.iter().enumerate() {
+            if line.is_empty() {
+                continue;
+            }
+            let (x_expr, y_base) = text_xy(&text.style);
+            let y_expr = match text.style.position {
+                TextPosition::Top => {
+                    format!("{}+{}", y_base, (line_idx as i32) * line_step)
+                }
+                TextPosition::Center => format!(
+                    "({y_base})+{}",
+                    (line_idx as i32 - (lines.len() as i32 - 1) / 2) * line_step
+                ),
+                TextPosition::Bottom => format!(
+                    "{y_base}-{}",
+                    ((lines.len() - 1) as i32 - line_idx as i32) * line_step
+                ),
+            };
+            let next = self.next_label(&format!("{id}_text_{line_idx}"));
+            self.push_node(
+                format!("{id}_drawtext_{line_idx}"),
+                Op::DrawText {
+                    text: (*line).to_string(),
+                    fontfile: resolve_font(&text.style.font),
+                    fontsize: text.style.size,
+                    fontcolor: text.style.color.clone(),
+                    x: x_expr,
+                    y: y_expr,
+                    enable: enable.clone(),
+                    stroke_w,
+                    stroke_color: stroke_color.clone(),
+                },
+                vec![current.clone()],
+                vec![next.clone()],
+            );
+            current = next;
+        }
+        current
     }
 
     fn emit_subtitles_layer(

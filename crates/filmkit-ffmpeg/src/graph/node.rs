@@ -29,6 +29,15 @@ pub enum Op {
         /// Target height in pixels.
         height: u32,
     },
+    /// `scale=w:h:force_original_aspect_ratio=decrease,pad=...` (fit-contain).
+    ScaleFit {
+        /// Target canvas width.
+        width: u32,
+        /// Target canvas height.
+        height: u32,
+        /// Pad colour (FFmpeg syntax, e.g. `black` or `#RRGGBB`).
+        pad_color: String,
+    },
     /// `crop=w:h:x:y`.
     Crop {
         /// Crop x-offset in pixels.
