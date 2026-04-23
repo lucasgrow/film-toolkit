@@ -40,8 +40,17 @@ pub fn validate_and_resolve_paths(
     project: Project,
     project_path: &Path,
 ) -> Result<ResolvedProject> {
-    let project_root = project_path
+    // Accept both relative and absolute project paths. Relative paths are
+    // resolved against the current working directory so `filmkit render
+    // short.json` works without the caller needing to prefix `./`.
+    let absolute = if project_path.is_absolute() {
+        project_path.to_path_buf()
+    } else {
+        std::env::current_dir()?.join(project_path)
+    };
+    let project_root = absolute
         .parent()
+        .filter(|p| !p.as_os_str().is_empty())
         .ok_or_else(|| Error::SchemaInvalid("project.json must have a parent dir".to_string()))?
         .canonicalize()?;
 

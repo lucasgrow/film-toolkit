@@ -91,6 +91,12 @@ where
     cmd.args(["-filter_complex", &filter_complex]);
     cmd.args(["-map", &map_label(&graph.output_video)]);
     cmd.args(["-map", &map_label(&graph.output_audio)]);
+    // Pin output duration to whatever the compiler baked into the color source
+    // for the base canvas; this stops `amix=duration=longest` from stretching
+    // the MP4 to match a long music track.
+    if let Some(duration) = base_canvas_duration(graph) {
+        cmd.args(["-t", &format!("{duration}")]);
+    }
     cmd.args([
         "-c:v", "libx264", "-crf", "18", "-preset", "medium", "-pix_fmt", "yuv420p",
     ]);
@@ -151,6 +157,14 @@ where
     Ok(RenderResult {
         output: output.to_path_buf(),
         size_bytes,
+    })
+}
+
+/// The duration baked into the graph's base canvas color source, if any.
+fn base_canvas_duration(graph: &RenderGraph) -> Option<f64> {
+    graph.nodes.iter().find_map(|n| match &n.op {
+        crate::graph::Op::ColorSrc { duration, .. } if n.id == "base_canvas" => Some(*duration),
+        _ => None,
     })
 }
 
