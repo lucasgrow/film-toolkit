@@ -51,6 +51,56 @@ pub enum Command {
     Config(ConfigArgs),
     /// Manage the render cache.
     Cache(CacheArgs),
+    /// Granular captions workflow (init / apply / render).
+    Captions {
+        /// Captions sub-operation.
+        #[command(subcommand)]
+        op: CaptionsOp,
+    },
+}
+
+/// Captions sub-operations.
+#[derive(Subcommand, Debug)]
+pub enum CaptionsOp {
+    /// Convert a `words.json` into an editable `captions.json`.
+    Init {
+        /// Path to a `words.json` produced by `filmkit transcribe`.
+        words: PathBuf,
+        /// Preset name (e.g. `lfc`, `tiktok`, `minimal`).
+        #[arg(long, default_value = "lfc")]
+        style: String,
+        /// Custom preset file (overrides `--style`).
+        #[arg(long)]
+        style_file: Option<PathBuf>,
+        /// Canvas width.
+        #[arg(long, default_value_t = 1080)]
+        width: u32,
+        /// Canvas height.
+        #[arg(long, default_value_t = 1920)]
+        height: u32,
+        /// Output `captions.json`.
+        #[arg(long)]
+        out: PathBuf,
+    },
+    /// Merge a `highlights.json` or Markdown script into an existing
+    /// `captions.json` so keywords pick up the per-word style overrides.
+    ApplyHighlights {
+        /// Path to the captions script to mutate.
+        captions: PathBuf,
+        /// Highlights file (or omit and use `--from-markdown`).
+        highlights: Option<PathBuf>,
+        /// Extract highlights from a Markdown script's `**bold**` tokens.
+        #[arg(long, conflicts_with = "highlights")]
+        from_markdown: Option<PathBuf>,
+    },
+    /// Render a `captions.json` into an ASS subtitles file.
+    Render {
+        /// Captions script.
+        captions: PathBuf,
+        /// Output path.
+        #[arg(long)]
+        out: PathBuf,
+    },
 }
 
 /// Arguments to `filmkit new`.
