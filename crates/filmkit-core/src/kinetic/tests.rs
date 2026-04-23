@@ -82,7 +82,7 @@ fn builder_emits_header_and_events() {
     assert!(ass.contains("ScriptType: v4.00+"));
     assert!(ass.contains("PlayResX: 1080"));
     assert!(ass.contains("[V4+ Styles]"));
-    assert!(ass.contains("Style: Default,Playfair Display Bold"));
+    assert!(ass.contains("Style: Default,Georgia Bold"));
     assert!(ass.contains("[Events]"));
     // One Dialogue per word, 3 total.
     let dialogue_count = ass.matches("Dialogue: 0,").count();

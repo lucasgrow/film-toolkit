@@ -62,12 +62,23 @@ pub enum Op {
         /// Pad fill color in FFmpeg syntax (`black`, `0x000000`, etc.).
         color: String,
     },
-    /// `overlay=x:y`.
+    /// `overlay=x:y[:enable=...]`.
     Overlay {
         /// Horizontal placement of the overlay.
         x: i32,
         /// Vertical placement of the overlay.
         y: i32,
+        /// Optional enable expression (e.g. `between(t,0,4)`). When set, the
+        /// overlay is only drawn when the expression evaluates to true.
+        enable: Option<String>,
+    },
+    /// `tpad=start_duration=...:start_mode=add:color=...` — prepends blank
+    /// frames so the source starts at a later timeline position.
+    Tpad {
+        /// How long to pad at the beginning (seconds).
+        start_duration: f64,
+        /// Pad fill colour.
+        color: String,
     },
     /// `format=pix_fmt=...`.
     Format {

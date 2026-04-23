@@ -37,7 +37,7 @@ fn write_header(out: &mut String, preset: &KineticPreset, width: u32, height: u3
     out.push_str("ScaledBorderAndShadow: yes\n\n");
 
     out.push_str("[V4+ Styles]\n");
-    out.push_str("Format: Name, Fontname, Fontsize, PrimaryColour, OutlineColour, BorderStyle, Outline, Shadow, Alignment, MarginV\n");
+    out.push_str("Format: Name, Fontname, Fontsize, PrimaryColour, OutlineColour, BackColour, BorderStyle, Outline, Shadow, Alignment, MarginV\n");
     let align = match preset.position.align.as_str() {
         "left" => 1,
         "right" => 3,
@@ -49,14 +49,22 @@ fn write_header(out: &mut String, preset: &KineticPreset, width: u32, height: u3
         _ => align,            // bottom 1/2/3
     };
     let margin_v = (preset.position.margin_v_pct * height / 100).max(10);
+    let shadow_color = preset
+        .default_style
+        .shadow_color
+        .as_deref()
+        .unwrap_or("#000000");
+    let shadow_depth = preset.default_style.shadow_strength.max(0.0);
     let _ = writeln!(
         out,
-        "Style: Default,{font},{size},{fill},{stroke},1,{stroke_w},0,{align},{margin_v}",
+        "Style: Default,{font},{size},{fill},{stroke},{back},1,{stroke_w},{shadow},{align},{margin_v}",
         font = preset.typography.font,
         size = preset.typography.size,
         fill = to_ass_color(&preset.default_style.color),
         stroke = to_ass_color(&preset.default_style.stroke_color),
+        back = to_ass_color(shadow_color),
         stroke_w = preset.default_style.stroke_width,
+        shadow = shadow_depth,
         align = vertical,
     );
     out.push('\n');
@@ -91,6 +99,11 @@ fn render_line(
     preset: &KineticPreset,
 ) -> String {
     let mut out = String::new();
+    // Line-level overrides: blur is applied per-line via `\be` before any
+    // word tokens, so every word in the chunk inherits the effect.
+    if let Some(blur) = preset.default_style.blur.filter(|&b| b > 0) {
+        let _ = write!(out, "{{\\be{blur}}}");
+    }
     for (idx, word) in words.iter().enumerate() {
         if idx > 0 {
             out.push(' ');
@@ -105,19 +118,51 @@ fn render_line(
         } else {
             None
         };
-        if is_active && (preset.current_word.scale - 1.0).abs() > f64::EPSILON {
-            let scale_pct = (preset.current_word.scale * 100.0).round() as u32;
-            let _ = write!(out, "{{\\fscx{scale_pct}\\fscy{scale_pct}}}");
+
+        let mut overrides = String::new();
+        if is_active {
+            let scale = preset.current_word.scale;
+            if (scale - 1.0).abs() > f64::EPSILON {
+                let pct = (scale * 100.0).round() as u32;
+                let _ = write!(overrides, "\\fscx{pct}\\fscy{pct}");
+            }
+            if preset.current_word.underline {
+                overrides.push_str("\\u1");
+            }
+            if preset.current_word.bold {
+                overrides.push_str("\\b1");
+            }
         }
         if let Some(c) = color {
-            let _ = write!(out, "{{\\c{}}}", to_ass_color(c));
+            let _ = write!(overrides, "\\c{}", to_ass_color(c));
         }
+        if !overrides.is_empty() {
+            let _ = write!(out, "{{{overrides}}}");
+        }
+
         out.push_str(word.word.trim());
-        if color.is_some() {
-            out.push_str("{\\c&HFFFFFF&}"); // reset to default white
-        }
-        if is_active && (preset.current_word.scale - 1.0).abs() > f64::EPSILON {
-            out.push_str("{\\fscx100\\fscy100}");
+
+        // Reset anything we enabled for this active word.
+        if is_active {
+            let mut reset = String::new();
+            let scale = preset.current_word.scale;
+            if (scale - 1.0).abs() > f64::EPSILON {
+                reset.push_str("\\fscx100\\fscy100");
+            }
+            if preset.current_word.underline {
+                reset.push_str("\\u0");
+            }
+            if preset.current_word.bold {
+                reset.push_str("\\b0");
+            }
+            if color.is_some() {
+                reset.push_str("\\c&HFFFFFF&");
+            }
+            if !reset.is_empty() {
+                let _ = write!(out, "{{{reset}}}");
+            }
+        } else if color.is_some() {
+            out.push_str("{\\c&HFFFFFF&}");
         }
     }
     out

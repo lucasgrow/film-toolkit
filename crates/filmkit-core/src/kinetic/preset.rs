@@ -81,12 +81,18 @@ pub struct Typography {
 pub struct WordStyle {
     /// Fill color `#RRGGBB`.
     pub color: String,
-    /// Stroke width in pixels.
+    /// Stroke (border) width in pixels.
     pub stroke_width: u32,
-    /// Stroke color.
+    /// Stroke (border) color `#RRGGBB`.
     pub stroke_color: String,
-    /// Drop-shadow strength.
+    /// Drop-shadow depth in pixels (0 disables shadow).
     pub shadow_strength: f64,
+    /// Drop-shadow color `#RRGGBB` (defaults to black when absent).
+    #[serde(default)]
+    pub shadow_color: Option<String>,
+    /// Edge blur radius (`\be`). 0 = no blur.
+    #[serde(default)]
+    pub blur: Option<u32>,
 }
 
 /// Styling applied to the word currently being spoken.
@@ -96,6 +102,12 @@ pub struct CurrentWord {
     pub scale: f64,
     /// Fill color when the current word is not a highlight.
     pub color: String,
+    /// Underline the current word (`\u1`).
+    #[serde(default)]
+    pub underline: bool,
+    /// Bold the current word even when the preset font is regular weight (`\b1`).
+    #[serde(default)]
+    pub bold: bool,
 }
 
 /// Load a built-in preset by name.

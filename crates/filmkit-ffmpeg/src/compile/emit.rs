@@ -58,7 +58,14 @@ fn emit_filter(op: &Op) -> String {
             y,
             color,
         } => format!("pad={width}:{height}:{x}:{y}:{color}"),
-        Op::Overlay { x, y } => format!("overlay=x={x}:y={y}"),
+        Op::Overlay { x, y, enable } => match enable {
+            Some(e) => format!("overlay=x={x}:y={y}:enable='{e}'"),
+            None => format!("overlay=x={x}:y={y}"),
+        },
+        Op::Tpad {
+            start_duration,
+            color,
+        } => format!("tpad=start_duration={start_duration}:start_mode=add:color={color}"),
         Op::Format { pix_fmt } => format!("format=pix_fmt={pix_fmt}"),
         Op::Setsar { ratio } => format!("setsar={ratio}"),
         Op::Trim { start, end } => format!("trim=start={start}:end={end}"),

@@ -16,18 +16,22 @@ align = "center"
 
 [typography]
 font = "DejaVu Sans"
-size = 40
+size = 48
 line_height = 1.2
 
 [default_style]
 color = "#FFFFFF"
 stroke_width = 2
 stroke_color = "#000000"
-shadow_strength = 0.75
+shadow_strength = 1.0
+shadow_color = "#000000"
+blur = 0
 
 [current_word]
 scale = 1.0
 color = "#FFD700"
+underline = false
+bold = false
 
 [colors]
 yellow = "#FFD700"

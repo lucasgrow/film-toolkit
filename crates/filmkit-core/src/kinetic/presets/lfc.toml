@@ -4,30 +4,34 @@ description = "Learn From Christ style: serif, karaoke chunks, yellow keyword hi
 
 [layout]
 max_words_per_line = 4
-max_chars_per_line = 30
+max_chars_per_line = 28
 min_chunk_duration_s = 1.5
 max_chunk_duration_s = 4.0
 break_on_sentence = true
 
 [position]
 anchor = "bottom"
-margin_v_pct = 30
+margin_v_pct = 18
 align = "center"
 
 [typography]
-font = "Playfair Display Bold"
-size = 42
+font = "Georgia Bold"
+size = 60
 line_height = 1.2
 
 [default_style]
 color = "#FFFFFF"
 stroke_width = 3
 stroke_color = "#000000"
-shadow_strength = 1.0
+shadow_strength = 2.0
+shadow_color = "#000000"
+blur = 0
 
 [current_word]
 scale = 1.0
 color = "#FFFFFF"
+underline = false
+bold = false
 
 [colors]
 yellow = "#FFD700"

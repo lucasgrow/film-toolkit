@@ -39,10 +39,7 @@ impl GraphBuilder<'_> {
         let canvas_w = self.ir.canvas.width;
         let canvas_h = self.ir.canvas.height;
 
-        // Scale-and-pad to the canvas size while preserving the source clip's
-        // aspect ratio. Stretching 716×1284 into 1080×1920 looked terrible,
-        // so we do `fit-contain` here: scale up to fill at least one axis,
-        // then pad the other with the canvas background color.
+        // 1. Fit-contain scale: preserve source aspect, pad to canvas size.
         let scaled = self.next_label(&format!("{id}_scaled"));
         self.push_node(
             format!("{id}_scale_fit"),
@@ -55,28 +52,55 @@ impl GraphBuilder<'_> {
             vec![scaled.clone()],
         );
 
-        // Optional mask application.
+        // 2. Optional mask application.
         let masked = if let Some(mask) = &clip.mask {
             apply_mask(self, scaled, mask, id)
         } else {
             scaled
         };
 
-        // Optional Ken Burns motion.
+        // 3. Optional Ken Burns motion.
         let with_motion = if let Some(motion) = &clip.motion {
             self.emit_motion(id, motion, masked, clip)
         } else {
             masked
         };
 
-        // Overlay onto the running base at the requested x/y.
+        // 4. Shift the clip to its `in_time` on the canvas timeline. `tpad`
+        //    prepends `in_time` seconds of padding frames so downstream
+        //    overlay sees the clip at the right moment; without this every
+        //    clip would begin at t=0 and last clip in the chain would
+        //    permanently cover earlier clips.
+        let shifted = if clip.in_time > 0.0 {
+            let next = self.next_label(&format!("{id}_tpad"));
+            self.push_node(
+                format!("{id}_tpad"),
+                Op::Tpad {
+                    start_duration: clip.in_time,
+                    color: "black@0".to_string(),
+                },
+                vec![with_motion],
+                vec![next.clone()],
+            );
+            next
+        } else {
+            with_motion
+        };
+
+        // 5. Overlay onto the running base, gated by the layer's [in, out)
+        //    window so clips replace each other in sequence.
         let overlaid = self.next_label(&format!("{id}_out"));
         let x = clip.transform.x as i32;
         let y = clip.transform.y as i32;
+        let enable = format!("between(t,{},{})", clip.in_time, clip.out);
         self.push_node(
             format!("{id}_overlay"),
-            Op::Overlay { x, y },
-            vec![base, with_motion],
+            Op::Overlay {
+                x,
+                y,
+                enable: Some(enable),
+            },
+            vec![base, shifted],
             vec![overlaid.clone()],
         );
         overlaid
@@ -220,9 +244,14 @@ impl GraphBuilder<'_> {
             vec![src.clone()],
         );
         let out = self.next_label(&format!("{id}_out"));
+        let enable = format!("between(t,{},{})", color.in_time, color.out);
         self.push_node(
             format!("{id}_overlay"),
-            Op::Overlay { x: 0, y: 0 },
+            Op::Overlay {
+                x: 0,
+                y: 0,
+                enable: Some(enable),
+            },
             vec![base, src],
             vec![out.clone()],
         );
