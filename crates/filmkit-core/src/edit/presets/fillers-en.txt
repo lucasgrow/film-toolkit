@@ -1,0 +1,20 @@
+# Conservative English fillers — interjections only, always cut.
+uh
+um
+uhh
+umm
+eh
+hmm
+ah
+mm
+
+# Aggressive English fillers — speech crutches. Opt-in via --aggressive.
+[aggressive]
+like
+basically
+literally
+actually
+you-know
+i-mean
+sort-of
+kind-of

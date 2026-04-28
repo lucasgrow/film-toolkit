@@ -5,6 +5,7 @@
 
 #![deny(missing_docs)]
 
+pub mod edit;
 pub mod errors;
 pub mod ir;
 pub mod kinetic;

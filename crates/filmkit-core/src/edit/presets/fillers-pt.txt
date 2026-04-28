@@ -1,0 +1,19 @@
+# Conservative PT-BR fillers — interjections only, always cut.
+uh
+um
+eh
+hmm
+ah
+mm
+ahn
+ahm
+
+# Aggressive PT-BR fillers — speech crutches. Opt-in via --aggressive.
+# Lucas's voice DNA uses "tá/né/tipo" intentionally — never default-cut.
+[aggressive]
+tipo
+né
+tá
+então-assim
+sabe
+viu
