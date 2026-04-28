@@ -108,6 +108,33 @@ filmkit kinetic --from-markdown script.md --audio narr.mp3 --style lfc --out cap
 
 Flags: `--style` (default `lfc`), `--style-file`, `--from-markdown`, `--audio`.
 
+### `filmkit edit <words.json> --out edl.json`
+
+Compute an [Edit Decision List](schema.md#edljson-contract-9) by detecting filler words and silence gaps in a `words.json`. Pure CPU-bound, no FFmpeg, no network.
+
+```bash
+filmkit transcribe raw.mp4 --out words.json
+filmkit edit words.json --out edl.json --report
+filmkit edit words.json --out edl.json --language pt --aggressive
+```
+
+Flags:
+
+| Flag | Default | Purpose |
+|------|---------|---------|
+| `--out PATH` | required | Output `edl.json`. |
+| `--silence-threshold SECS` | `0.4` | Inter-word gap above this is cut as silence. |
+| `--min-keep SECS` | `0.3` | Keep ranges shorter than this are dropped. |
+| `--min-gap SECS` | `0.05` | Padding shrunk off each side of every keep range. |
+| `--fillers-file PATH` | — | Override the built-in filler list. One word per line; `[aggressive]` separates tiers. |
+| `--aggressive` | off | Include speech crutches (`like`, `tipo`, `né`). Off by default to preserve voice DNA. |
+| `--language CODE` | from `words.json` | Override the language detected by `filmkit transcribe`. |
+| `--report` | off | Print one-line summary `edl: 32.0s kept · 18.0s removed (36%) · …` after writing. |
+
+Errors: rejects `words.json` with unsupported `schema_version`, zero words, or an algorithm result with no `keep_ranges` (every word matched a filler).
+
+See [Editing](editing.md) for the full workflow.
+
 ### `filmkit config { get | set | list }`
 
 Read or persist configuration values (stored in `~/.config/filmkit/config.toml`).

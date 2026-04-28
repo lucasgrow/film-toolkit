@@ -49,6 +49,7 @@ fn run() -> anyhow::Result<()> {
             .build()
             .context("tokio runtime")?
             .block_on(commands::run_kinetic(a)),
+        Command::Edit(a) => commands::run_edit(a),
         Command::Config(_) | Command::Cache(_) => anyhow::bail!("config/cache: post-MVP"),
         Command::Captions { op } => commands::run_captions(op),
     }

@@ -47,6 +47,8 @@ pub enum Command {
     Transcribe(TranscribeArgs),
     /// Build a kinetic captions ASS file from a words.json + highlights.json.
     Kinetic(KineticArgs),
+    /// Compute an EDL by detecting filler words and silence gaps in a words.json.
+    Edit(EditArgs),
     /// Read or write persisted configuration.
     Config(ConfigArgs),
     /// Manage the render cache.
@@ -316,6 +318,37 @@ pub struct KineticArgs {
     /// Output ASS file.
     #[arg(long)]
     pub out: PathBuf,
+}
+
+/// Arguments to `filmkit edit`.
+#[derive(Args, Debug)]
+pub struct EditArgs {
+    /// `words.json` produced by `filmkit transcribe`.
+    pub words: PathBuf,
+    /// Output `edl.json` path.
+    #[arg(long)]
+    pub out: PathBuf,
+    /// Inter-word gap above this duration (seconds) is cut as silence.
+    #[arg(long, default_value_t = 0.4)]
+    pub silence_threshold: f64,
+    /// Keep ranges shorter than this (seconds) are dropped.
+    #[arg(long, default_value_t = 0.3)]
+    pub min_keep: f64,
+    /// Padding (seconds) shrunk off each side of every keep range.
+    #[arg(long, default_value_t = 0.05)]
+    pub min_gap: f64,
+    /// Override the built-in filler list (one word per line).
+    #[arg(long)]
+    pub fillers_file: Option<PathBuf>,
+    /// Include the aggressive filler tier (`like`, `tipo`, `né`, etc.).
+    #[arg(long)]
+    pub aggressive: bool,
+    /// Override the language detected in `words.json`.
+    #[arg(long)]
+    pub language: Option<String>,
+    /// Print a one-line summary of cuts and time saved after writing the EDL.
+    #[arg(long)]
+    pub report: bool,
 }
 
 /// Arguments to `filmkit config`.
