@@ -82,8 +82,7 @@ fn run_render(captions_path: &Path, out: &Path) -> anyhow::Result<()> {
 }
 
 fn load_script(path: &Path) -> anyhow::Result<CaptionsScript> {
-    let src =
-        std::fs::read_to_string(path).with_context(|| format!("read {}", path.display()))?;
+    let src = std::fs::read_to_string(path).with_context(|| format!("read {}", path.display()))?;
     serde_json::from_str(&src).context("parse captions.json")
 }
 

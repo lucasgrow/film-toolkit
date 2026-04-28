@@ -7,8 +7,8 @@
 use std::fmt::Write as _;
 
 use super::script::{
-    Animation, CaptionsScript, Chunk, Defaults, DisplayMode, Position, ScriptWord, Shadow,
-    Stroke, StyleOverride, WordStyle,
+    Animation, CaptionsScript, Chunk, Defaults, DisplayMode, Position, ScriptWord, Shadow, Stroke,
+    StyleOverride, WordStyle,
 };
 
 /// Render the script to an ASS document.
@@ -327,14 +327,34 @@ fn resolve_style(
     let chunk = chunk_override;
     let word = word_override;
     ResolvedStyle {
-        color: pick_color(&defaults.color, chunk.and_then(|c| c.color.as_deref()), word.and_then(|w| w.color.as_deref())),
-        font: pick_font(&defaults.font, chunk.and_then(|c| c.font.as_deref()), word.and_then(|w| w.font.as_deref())),
-        size: pick_u32(defaults.size, chunk.and_then(|c| c.size), word.and_then(|w| w.size)),
+        color: pick_color(
+            &defaults.color,
+            chunk.and_then(|c| c.color.as_deref()),
+            word.and_then(|w| w.color.as_deref()),
+        ),
+        font: pick_font(
+            &defaults.font,
+            chunk.and_then(|c| c.font.as_deref()),
+            word.and_then(|w| w.font.as_deref()),
+        ),
+        size: pick_u32(
+            defaults.size,
+            chunk.and_then(|c| c.size),
+            word.and_then(|w| w.size),
+        ),
         bold: word.and_then(|w| w.bold).unwrap_or(false),
         italic: word.and_then(|w| w.italic).unwrap_or(false),
         underline: word.and_then(|w| w.underline).unwrap_or(false),
-        stroke_color: resolve_stroke_color(defaults.stroke.as_ref(), chunk.and_then(|c| c.stroke.as_ref()), word),
-        stroke_width: resolve_stroke_width(defaults.stroke.as_ref(), chunk.and_then(|c| c.stroke.as_ref()), word),
+        stroke_color: resolve_stroke_color(
+            defaults.stroke.as_ref(),
+            chunk.and_then(|c| c.stroke.as_ref()),
+            word,
+        ),
+        stroke_width: resolve_stroke_width(
+            defaults.stroke.as_ref(),
+            chunk.and_then(|c| c.stroke.as_ref()),
+            word,
+        ),
         bg_color: word.and_then(|w| w.bg_color.clone()),
         scale: word.and_then(|w| w.scale),
     }
