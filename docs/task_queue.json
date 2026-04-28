@@ -1,7 +1,8 @@
 {
   "schema_version": "1.0",
   "prd": "docs/plans/2026-04-17-film-toolkit-prd.md",
-  "total": 26,
+  "addendum_prds": ["docs/plans/2026-04-28-filmkit-edit-prd.md"],
+  "total": 30,
   "tasks": [
     {
       "id": "task-01",
@@ -382,6 +383,71 @@
         "CHANGELOG.md"
       ],
       "docs_to_update": ["docs/src/faq.md"]
+    },
+    {
+      "id": "task-27",
+      "title": "Contract 9 EDL schema types",
+      "phase": 7,
+      "depends_on": ["task-26"],
+      "inputs": ["crates/filmkit-core/src/schema/mod.rs"],
+      "outputs": [
+        "crates/filmkit-core/src/schema/edl.rs",
+        "crates/filmkit-core/src/schema/mod.rs",
+        "crates/filmkit-core/src/schema/tests.rs",
+        "docs/src/schema.md"
+      ],
+      "docs_to_update": ["docs/src/schema.md"]
+    },
+    {
+      "id": "task-28",
+      "title": "edit module (compute_edl + silence + fillers)",
+      "phase": 7,
+      "depends_on": ["task-27"],
+      "inputs": [
+        "crates/filmkit-core/src/schema/edl.rs",
+        "crates/filmkit-core/src/schema/words.rs"
+      ],
+      "outputs": [
+        "crates/filmkit-core/src/edit/mod.rs",
+        "crates/filmkit-core/src/edit/silence.rs",
+        "crates/filmkit-core/src/edit/fillers.rs",
+        "crates/filmkit-core/src/edit/presets/fillers-en.txt",
+        "crates/filmkit-core/src/edit/presets/fillers-pt.txt",
+        "crates/filmkit-core/src/edit/tests.rs",
+        "crates/filmkit-core/src/lib.rs"
+      ],
+      "docs_to_update": []
+    },
+    {
+      "id": "task-29",
+      "title": "filmkit edit CLI subcommand",
+      "phase": 7,
+      "depends_on": ["task-28"],
+      "inputs": ["crates/filmkit-core/src/edit/mod.rs"],
+      "outputs": [
+        "crates/filmkit/src/cli.rs",
+        "crates/filmkit/src/commands/edit.rs",
+        "crates/filmkit/src/commands/mod.rs",
+        "crates/filmkit/src/main.rs",
+        "crates/filmkit/tests/edit_integration.rs",
+        "docs/src/cli-reference.md"
+      ],
+      "docs_to_update": ["docs/src/cli-reference.md"]
+    },
+    {
+      "id": "task-30",
+      "title": "editing.md + CHANGELOG + verify-docs rule",
+      "phase": 7,
+      "depends_on": ["task-29"],
+      "inputs": ["crates/filmkit/src/commands/edit.rs"],
+      "outputs": [
+        "docs/src/editing.md",
+        "docs/src/SUMMARY.md",
+        "scripts/verify-docs.py",
+        "CHANGELOG.md",
+        "docs/decisions.md"
+      ],
+      "docs_to_update": ["docs/src/editing.md"]
     }
   ]
 }
