@@ -151,12 +151,55 @@ For security, paths that resolve outside the project root (after symlink canonic
 
 `filmkit transcribe` emits a `WordsFile` (PRD Contract 2) with the same `schema_version` discipline as `project.json`. Consumed by `filmkit kinetic` to build ASS captions. Full details live in [Kinetic Captions](kinetic-captions.md); the Rust type lives at `crates/filmkit-core/src/schema/words.rs`.
 
+### `edl.json` (Contract 9)
+
+`filmkit edit` emits an `EdlFile` describing how a raw source should be cut: which ranges to keep and which to drop, with reasons. The Rust type lives at `crates/filmkit-core/src/schema/edl.rs`.
+
+```rust
+pub struct EdlFile {
+    pub schema_version: String,        // "1.0"
+    pub source_path: PathBuf,
+    pub source_duration_s: f64,
+    pub keep_ranges: Vec<KeepRange>,   // load-bearing
+    pub cut_ranges: Vec<CutRange>,     // info-only
+}
+
+pub struct KeepRange { pub start_s: f64, pub end_s: f64 }
+
+pub struct CutRange {
+    pub start_s: f64,
+    pub end_s: f64,
+    pub reason: CutReason,
+}
+
+#[serde(tag = "type", rename_all = "snake_case")]
+pub enum CutReason {
+    Silence,
+    Filler { word: String },
+    LeadingSilence,
+    TrailingSilence,
+    BelowMinKeep,
+}
+```
+
+**Invariants:**
+
+- `keep_ranges` are ordered by `start_s` and never overlap.
+- For every `KeepRange`: `end_s > start_s`.
+- All ranges live in `[0.0, source_duration_s]`.
+- `cut_ranges` cover every gap between `keep_ranges` plus any leading/trailing silence; they are reproducible from `keep_ranges` + `source_duration_s` but kept verbatim so a human can audit each cut without rerunning the algorithm.
+
+A canonical fixture lives at [`edl-canonical.json`](https://github.com/lucasgrow/film-toolkit/blob/main/crates/filmkit-core/tests/fixtures/schema/edl-canonical.json) and is locked by round-trip + snapshot tests in `crates/filmkit-core/src/schema/tests.rs`.
+
+The downstream consumer (`filmkit edit-apply`, future) materializes each `KeepRange` as a `ClipLayer` with `src_in = start_s` and `src_out = end_s`, packing them onto a continuous canvas timeline. See [Editing](editing.md) for the workflow.
+
 ## Fixtures and round-trip tests
 
-Three fixtures cover increasing levels of complexity and are used as round-trip and snapshot tests in `filmkit-core`:
+Four fixtures cover increasing levels of complexity and are used as round-trip and snapshot tests in `filmkit-core`:
 
 - [`minimal.json`](https://github.com/lucasgrow/film-toolkit/blob/main/crates/filmkit-core/tests/fixtures/schema/minimal.json) — single color layer on a 1080×1920 canvas. Smallest valid project.
 - [`all-layers.json`](https://github.com/lucasgrow/film-toolkit/blob/main/crates/filmkit-core/tests/fixtures/schema/all-layers.json) — exercises every layer type, every `Mask` variant (oval, rect, png), every `Motion`, both `Transition` kinds, and sidechain ducking.
 - [`lfc-short.json`](https://github.com/lucasgrow/film-toolkit/blob/main/crates/filmkit-core/tests/fixtures/schema/lfc-short.json) — Learn From Christ structure (canvas preto + oval + top overlay + captions + narration + ducked trilha). Template for new Shorts.
+- [`edl-canonical.json`](https://github.com/lucasgrow/film-toolkit/blob/main/crates/filmkit-core/tests/fixtures/schema/edl-canonical.json) — canonical EDL covering every `CutReason` variant. Locks Contract 9.
 
 Any change to the schema types or serde configuration must keep these fixtures round-tripping. Snapshot tests live in `crates/filmkit-core/src/schema/snapshots/` and are updated with `cargo insta review`.

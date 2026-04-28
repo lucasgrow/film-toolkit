@@ -1,0 +1,61 @@
+---
+source: crates/filmkit-core/src/schema/tests.rs
+expression: edl
+---
+{
+  "schema_version": "1.0",
+  "source_path": "raw/intro.mp4",
+  "source_duration_s": 50.3,
+  "keep_ranges": [
+    {
+      "start_s": 1.6,
+      "end_s": 15.12
+    },
+    {
+      "start_s": 19.54,
+      "end_s": 28.18
+    },
+    {
+      "start_s": 35.32,
+      "end_s": 48.68
+    }
+  ],
+  "cut_ranges": [
+    {
+      "start_s": 0.0,
+      "end_s": 1.6,
+      "reason": {
+        "type": "leading_silence"
+      }
+    },
+    {
+      "start_s": 15.12,
+      "end_s": 17.14,
+      "reason": {
+        "type": "silence"
+      }
+    },
+    {
+      "start_s": 17.14,
+      "end_s": 19.54,
+      "reason": {
+        "type": "filler",
+        "word": "uhh"
+      }
+    },
+    {
+      "start_s": 28.18,
+      "end_s": 35.32,
+      "reason": {
+        "type": "silence"
+      }
+    },
+    {
+      "start_s": 48.68,
+      "end_s": 50.3,
+      "reason": {
+        "type": "trailing_silence"
+      }
+    }
+  ]
+}

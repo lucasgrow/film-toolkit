@@ -11,6 +11,7 @@ use super::*;
 const MINIMAL: &str = include_str!("../../tests/fixtures/schema/minimal.json");
 const ALL_LAYERS: &str = include_str!("../../tests/fixtures/schema/all-layers.json");
 const LFC: &str = include_str!("../../tests/fixtures/schema/lfc-short.json");
+const EDL_CANONICAL: &str = include_str!("../../tests/fixtures/schema/edl-canonical.json");
 
 fn round_trip(json: &str) -> Project {
     let project: Project = serde_json::from_str(json).expect("parse fixture");
@@ -80,4 +81,40 @@ fn layer_kind(layer: &Layer) -> &'static str {
         Layer::Audio(_) => "audio",
         Layer::Color(_) => "color",
     }
+}
+
+#[test]
+fn edl_canonical_round_trips() {
+    let edl: EdlFile = serde_json::from_str(EDL_CANONICAL).expect("parse edl");
+    let re = serde_json::to_string_pretty(&edl).expect("serialize");
+    let re_parsed: EdlFile = serde_json::from_str(&re).expect("re-parse");
+    assert_eq!(edl, re_parsed, "round-trip mismatch");
+    assert_eq!(edl.schema_version, "1.0");
+    assert_eq!(edl.keep_ranges.len(), 3);
+    assert_eq!(edl.cut_ranges.len(), 5);
+
+    // Sanity: the canonical fixture exercises every non-derived CutReason.
+    let reasons: Vec<&CutReason> = edl.cut_ranges.iter().map(|c| &c.reason).collect();
+    assert!(reasons.iter().any(|r| matches!(r, CutReason::Silence)));
+    assert!(
+        reasons
+            .iter()
+            .any(|r| matches!(r, CutReason::Filler { .. }))
+    );
+    assert!(
+        reasons
+            .iter()
+            .any(|r| matches!(r, CutReason::LeadingSilence))
+    );
+    assert!(
+        reasons
+            .iter()
+            .any(|r| matches!(r, CutReason::TrailingSilence))
+    );
+}
+
+#[test]
+fn snapshot_edl_canonical() {
+    let edl: EdlFile = serde_json::from_str(EDL_CANONICAL).unwrap();
+    insta::assert_json_snapshot!(edl);
 }
