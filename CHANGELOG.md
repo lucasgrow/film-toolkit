@@ -4,6 +4,12 @@ All notable changes to this project will be documented here. Format: [Keep a Cha
 
 ## [Unreleased]
 
+### Added
+- `filmkit edit` subcommand: compute an Edit Decision List (`edl.json`) from a `words.json` by detecting filler words and silence gaps. Conservative-by-default filler tiers per language (EN, PT) with `--aggressive` opt-in for speech crutches; `--fillers-file` for full override; `--report` for a one-line summary. Pure CPU-bound, no FFmpeg, no network.
+- Contract 9 (`EdlFile`) — `keep_ranges` (load-bearing) plus `cut_ranges` (informative, with `CutReason` per cut).
+- New chapter [Editing](docs/src/editing.md) and new pre-commit doc rule mapping `crates/filmkit-core/src/edit/` and `crates/filmkit/src/commands/edit.rs` to the chapter.
+- Phase 7 PRD addendum at `docs/plans/2026-04-28-filmkit-edit-prd.md`.
+
 ## [0.1.0] — 2026-04-22
 
 ### Added

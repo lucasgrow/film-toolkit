@@ -10,6 +10,7 @@
 - [Project Schema](schema.md)
 - [Templates](templates.md)
 - [Kinetic Captions](kinetic-captions.md)
+- [Editing](editing.md)
 - [Render Pipeline](render-pipeline.md)
 - [Errors](errors.md)
 

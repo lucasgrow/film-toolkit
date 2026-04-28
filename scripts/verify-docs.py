@@ -11,6 +11,8 @@ RULES = [
     ("crates/filmkit/src/cli.rs", "docs/src/cli-reference.md"),
     ("crates/filmkit-core/src/kinetic/", "docs/src/kinetic-captions.md"),
     ("crates/filmkit-core/src/template/", "docs/src/templates.md"),
+    ("crates/filmkit-core/src/edit/", "docs/src/editing.md"),
+    ("crates/filmkit/src/commands/edit.rs", "docs/src/editing.md"),
     ("crates/filmkit-ffmpeg/", "docs/src/render-pipeline.md"),
     ("crates/filmkit-core/src/events.rs", "docs/src/errors.md"),
     ("crates/filmkit-core/src/errors.rs", "docs/src/errors.md"),
