@@ -1,7 +1,7 @@
 {
   "index": 30,
-  "total": 30,
-  "current_task_id": null,
+  "total": 31,
+  "current_task_id": "task-31",
   "last_completed": "task-30",
   "last_completed_at": "2026-04-28T22:48:51.016873+00:00",
   "last_commit_sha": "240195f3b7f11d822dd0312a6538ceac9f15ab01"

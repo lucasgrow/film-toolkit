@@ -1,8 +1,11 @@
 {
   "schema_version": "1.0",
   "prd": "docs/plans/2026-04-17-film-toolkit-prd.md",
-  "addendum_prds": ["docs/plans/2026-04-28-filmkit-edit-prd.md"],
-  "total": 30,
+  "addendum_prds": [
+    "docs/plans/2026-04-28-filmkit-edit-prd.md",
+    "docs/plans/2026-04-28-filmkit-edit-apply-prd.md"
+  ],
+  "total": 31,
   "tasks": [
     {
       "id": "task-01",
@@ -448,6 +451,30 @@
         "docs/decisions.md"
       ],
       "docs_to_update": ["docs/src/editing.md"]
+    },
+    {
+      "id": "task-31",
+      "title": "filmkit edit-apply: materialize EDL onto project.json",
+      "phase": 8,
+      "depends_on": ["task-30"],
+      "inputs": [
+        "crates/filmkit-core/src/schema/edl.rs",
+        "crates/filmkit-core/src/schema/project.rs",
+        "crates/filmkit-core/src/edit/mod.rs"
+      ],
+      "outputs": [
+        "crates/filmkit-core/src/edit/apply.rs",
+        "crates/filmkit-core/src/edit/mod.rs",
+        "crates/filmkit/src/cli.rs",
+        "crates/filmkit/src/commands/edit_apply.rs",
+        "crates/filmkit/src/commands/mod.rs",
+        "crates/filmkit/src/main.rs",
+        "crates/filmkit/tests/edit_apply_integration.rs",
+        "docs/src/cli-reference.md",
+        "docs/src/editing.md",
+        "CHANGELOG.md"
+      ],
+      "docs_to_update": ["docs/src/cli-reference.md", "docs/src/editing.md"]
     }
   ]
 }
