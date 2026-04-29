@@ -12,11 +12,14 @@
 //! 5. Pad each kept range inward by `min_gap_s / 2` on each side so adjacent
 //!    cuts have head-room (anti-click protection).
 
+pub mod apply;
 pub mod fillers;
 pub mod silence;
 
 #[cfg(test)]
 mod tests;
+
+pub use apply::{ApplyError, ApplyOptions, ApplyOutcome, apply_edl};
 
 use crate::schema::{CutRange, CutReason, EdlFile, KeepRange, Word, WordsFile};
 

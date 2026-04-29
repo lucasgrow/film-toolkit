@@ -49,6 +49,8 @@ pub enum Command {
     Kinetic(KineticArgs),
     /// Compute an EDL by detecting filler words and silence gaps in a words.json.
     Edit(EditArgs),
+    /// Apply an EDL onto a project.json: replace one ClipLayer with N keep-range clips.
+    EditApply(EditApplyArgs),
     /// Read or write persisted configuration.
     Config(ConfigArgs),
     /// Manage the render cache.
@@ -349,6 +351,27 @@ pub struct EditArgs {
     /// Print a one-line summary of cuts and time saved after writing the EDL.
     #[arg(long)]
     pub report: bool,
+}
+
+/// Arguments to `filmkit edit-apply`.
+#[derive(Args, Debug)]
+pub struct EditApplyArgs {
+    /// `project.json` to mutate.
+    pub project: PathBuf,
+    /// `edl.json` produced by `filmkit edit`.
+    pub edl: PathBuf,
+    /// Identify the target clip by id (required if more than one exists).
+    #[arg(long)]
+    pub clip_id: Option<String>,
+    /// Restrict the search to a specific track id.
+    #[arg(long)]
+    pub track: Option<String>,
+    /// Promote a `source_path` mismatch from a warning to a hard error.
+    #[arg(long)]
+    pub strict_source: bool,
+    /// Print the resulting JSON to stdout instead of writing back to `project`.
+    #[arg(long)]
+    pub dry_run: bool,
 }
 
 /// Arguments to `filmkit config`.

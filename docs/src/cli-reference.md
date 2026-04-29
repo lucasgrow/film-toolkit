@@ -108,6 +108,35 @@ filmkit kinetic --from-markdown script.md --audio narr.mp3 --style lfc --out cap
 
 Flags: `--style` (default `lfc`), `--style-file`, `--from-markdown`, `--audio`.
 
+### `filmkit edit-apply <project.json> <edl.json>`
+
+Splice an EDL onto a project: replace one `ClipLayer` with N clips (one per `KeepRange`), each carrying `src_in`/`src_out` from the EDL. Other layers are untouched.
+
+```bash
+filmkit edit-apply project.json edl.json --clip-id intro
+filmkit edit-apply project.json edl.json --clip-id intro --dry-run
+```
+
+Flags:
+
+| Flag | Default | Purpose |
+|------|---------|---------|
+| `--clip-id ID` | — | Required when more than one `ClipLayer` exists in the search scope. |
+| `--track ID` | — | Restrict the search to a specific track. |
+| `--strict-source` | off | Treat an EDL `source_path` ≠ clip `src` mismatch as a hard error instead of a warning. |
+| `--dry-run` | off | Print the resulting JSON to stdout instead of overwriting `<project.json>`. |
+
+**Side effects:**
+
+- `canvas.duration` bumps automatically to fit the trimmed material if it would otherwise overflow.
+- New clip ids: `<original-id>__keep-{N}` (or `clip-{idx}__keep-{N}` if the original had no id).
+- `in_transition` survives only on the first new clip; `out_transition` only on the last.
+- Other layers (text, audio, captions) are NOT resynced — they keep their original timestamps and may need manual adjustment.
+
+Errors: `clip_not_found`, `ambiguous_clip` (no `--clip-id` with multiple matches), `already_trimmed` (target clip already has `src_in`/`src_out`), `source_mismatch` (with `--strict-source`), or `empty_edl`.
+
+See [Editing](editing.md) for the full pipeline.
+
 ### `filmkit edit <words.json> --out edl.json`
 
 Compute an [Edit Decision List](schema.md#edljson-contract-9) by detecting filler words and silence gaps in a `words.json`. Pure CPU-bound, no FFmpeg, no network.
